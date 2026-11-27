@@ -31,7 +31,7 @@ import {
 import SEOHead from "@/components/SEOHead";
 
 /* ─── SEO ─── */
-const PAGE_SEO = {
+export const PAGE_SEO = {
   title: "Oportunidades de Inversión en Estados Unidos | Comprando América",
   description: "Accede a oportunidades de inversión filtradas y evaluadas en Estados Unidos. Inversión desde $100,000 USD con estructura profesional.",
   path: "/oportunidades-de-inversion-en-estados-unidos",

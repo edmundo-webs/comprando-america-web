@@ -68,7 +68,7 @@ function StatCounter({ value, suffix, label }: { value: number; suffix: string; 
 
 /* ─── SEO ─── */
 import SEOHead from "@/components/SEOHead";
-const PAGE_SEO = {
+export const PAGE_SEO = {
   title: "Grupo Empresarial de Edmundo en Estados Unidos | Comprando América",
   description: "Club privado de inversión para empresarios latinos. Protege tu patrimonio o migra a Estados Unidos con inversión desde $100,000 USD. Conexión con aliados legales, fiscales y migratorios.",
   path: "/club-de-inversion-en-estados-unidos",

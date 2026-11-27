@@ -68,7 +68,7 @@ const FAQS: Faq[] = [
 ];
 
 /* ─── SEO ─── */
-const PAGE_SEO = {
+export const PAGE_SEO = {
   title: "Crear una LLC en Texas o Florida | Comprando América",
   description:
     "Forma tu LLC en Texas o Florida con registro estatal, Registered Agent, EIN y una guía clara para comenzar a operar en Estados Unidos.",

@@ -22,7 +22,9 @@ export function searchPages(req: Request, res: Response, next: NextFunction) {
     : path.join(process.cwd(), "dist/public/index.html");
    if (!fs.existsSync(filename)) return next();
    const queryClient = new QueryClient({defaultOptions:{queries:{retry:false}}});
-   const body = renderToString(<QueryClientProvider client={queryClient}><Router ssrPath={route}>{entry.element}</Router></QueryClientProvider>);
+   const body = renderToString(<QueryClientProvider client={queryClient}><Router ssrPath={route}>{entry.element}</Router></QueryClientProvider>)
+    .replace(/<form(?![^>]*\bmethod=)/g, '<form method="post"')
+    .replace(/style="[^"]*opacity:\s*0(?:;[^"]*)?"/g, attr => attr.replace(/opacity:\s*0/, "opacity:1"));
    queryClient.clear();
    let html = fs.readFileSync(filename, "utf8");
    html = html.replace(/<title>[\s\S]*?<\/title>/gi, "").replace(/<meta\b[^>]*(?:name|property)=["'](?:description|keywords|og:[^"']*|twitter:[^"']*)["'][^>]*>/gi, "")
@@ -47,6 +49,13 @@ import { INVESTOR_SEO, INVESTOR_SCHEMA } from "../../shared/investor-search";
 const SITE="https://comprandoamerica.com", BRAND="Comprando América", IMAGE="https://res.cloudinary.com/dgruohz6f/image/upload/v1773439317/comprando-america/smuMGomxJclpEXzg.png";
 const PAGES: Record<string,{title:string;description:string;schema?:object;element:React.ReactNode}> = {
  "/": {...PAGE_SEO,element:<Home/>},
+ [CLUB_SEO.path]: {...CLUB_SEO,element:<ClubInversion/>},
+ [OPPORTUNITIES_SEO.path]: {...OPPORTUNITIES_SEO,element:<Oportunidades/>},
+ [COMPANY_SEO.path]: {...COMPANY_SEO,element:<EstructuraEmpresarial/>},
  [INVESTOR_SEO.path]: {...INVESTOR_SEO,schema:INVESTOR_SCHEMA,element:<VisaE2/>},
  [STRUCTURE_SEO.path]: {...STRUCTURE_SEO,element:<EstructuraInversion/>}
 };
+
+import ClubInversion, { PAGE_SEO as CLUB_SEO } from "../../client/src/pages/ClubInversion";
+import Oportunidades, { PAGE_SEO as OPPORTUNITIES_SEO } from "../../client/src/pages/Oportunidades";
+import EstructuraEmpresarial, { PAGE_SEO as COMPANY_SEO } from "../../client/src/pages/EstructuraEmpresarial";
