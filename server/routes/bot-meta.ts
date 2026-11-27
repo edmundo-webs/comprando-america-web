@@ -6,7 +6,7 @@
  * /news/:slug or /blog/:slug, we intercept before serve-static and return
  * a stub HTML that includes the FULL article body inline (plain text) so
  * AI crawlers can actually read the piece — not just the title + link.
- * Real users still get the SPA — only crawlers see this shim.
+ * Visitors and crawlers receive the same readable content plus the interactive SPA.
  *
  * Why: the SPA injects meta tags via useEffect after JS loads. Crawlers
  * don't execute JS, so they always saw the global meta from index.html
@@ -14,6 +14,8 @@
  * could only see two lines of text about the article.
  */
 import { eq } from "drizzle-orm";
+import fs from "node:fs";
+import path from "node:path";
 import type { NextFunction, Request, Response } from "express";
 import { blogPosts, newsArticles, users } from "../../drizzle/schema";
 import { getDb } from "../db";
@@ -168,7 +170,7 @@ function renderShim(m: MetaPayload): string {
     : "";
 
   const jsonLd = m.jsonLd
-    ? `<script type="application/ld+json">${JSON.stringify(m.jsonLd)}</script>`
+    ? `<script type="application/ld+json">${JSON.stringify(m.jsonLd).replace(/</g, "\\u003c")}</script>`
     : "";
 
   // Body: paragraphs, each in its own <p>, with the article header + author
@@ -219,6 +221,22 @@ ${paragraphs}
 </html>`;
 }
 
+/** Keep the interactive site, CSS and consent controls around the same readable article. */
+export function articleWithAppShell(meta: MetaPayload): string {
+  const rendered = renderShim(meta);
+  const head = rendered.match(/<head>([\s\S]*?)<\/head>/i)![1];
+  const body = rendered.match(/<body>([\s\S]*?)<\/body>/i)![1];
+  let html = fs.readFileSync(path.resolve("dist/public/index.html"), "utf8");
+  html = html.replace(/<title>[\s\S]*?<\/title>/gi, "")
+    .replace(/<meta\b[^>]*(?:name|property)=["'](?:description|og:[^"']*|twitter:[^"']*)["'][^>]*>/gi, "")
+    .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, "")
+    .replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, "");
+  const readable = `<div class="readable-article"><nav><a href="/">Comprando América</a> · <a href="/blog">Blog</a> · <a href="/news">Noticias</a></nav><main>${body}</main></div>`;
+  const styles = '<style>.readable-article{max-width:900px;margin:auto;padding:24px;font:18px/1.7 system-ui,sans-serif;overflow-wrap:anywhere}.readable-article a{color:#16446d;text-decoration:underline}.readable-article h1{font-size:clamp(1.8rem,5vw,2.5rem)}.readable-article p{margin-block:1em}</style>';
+  return html.replace("</head>", head + styles + "</head>")
+    .replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${readable}</div>`);
+}
+
 function categoryLabel(cat: string | null | undefined): string {
   switch (cat) {
     case "visas-migracion": return "Visas y Migración";
@@ -232,7 +250,7 @@ function categoryLabel(cat: string | null | undefined): string {
 
 async function metaForNews(slug: string): Promise<MetaPayload | null> {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) throw new Error("Published articles temporarily unavailable");
   const rows = await db
     .select()
     .from(newsArticles)
@@ -279,7 +297,7 @@ async function metaForNews(slug: string): Promise<MetaPayload | null> {
 
 async function metaForBlog(slug: string): Promise<MetaPayload | null> {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) throw new Error("Published articles temporarily unavailable");
   const rows = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
   const row: any = rows[0];
   if (!row || row.status !== "published") return null;
@@ -346,12 +364,10 @@ async function metaForBlog(slug: string): Promise<MetaPayload | null> {
 
 /**
  * Express middleware. Only acts on /news/:slug and /blog/:slug requests
- * coming from known no-JS bots; everything else passes through.
+ * for visitors and crawlers; everything else passes through.
  */
 export async function botMetaMiddleware(req: Request, res: Response, next: NextFunction) {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
-  const ua = req.headers["user-agent"];
-  if (!isBotUA(ua)) return next();
 
   const newsMatch = req.path.match(/^\/news\/([A-Za-z0-9-]+)\/?$/);
   const blogMatch = req.path.match(/^\/blog\/([A-Za-z0-9-]+)\/?$/);
@@ -361,13 +377,17 @@ export async function botMetaMiddleware(req: Request, res: Response, next: NextF
     const meta = newsMatch
       ? await metaForNews(newsMatch[1]!)
       : await metaForBlog(blogMatch![1]!);
-    if (!meta) return next();
+    if (!meta) {
+      const shell = fs.readFileSync(path.resolve("dist/public/index.html"), "utf8").replace("</head>", '<meta name="robots" content="noindex,follow" /></head>');
+      return res.status(404).type("html").send(shell);
+    }
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=300");
-    res.send(renderShim(meta));
+    res.send(articleWithAppShell(meta));
   } catch (err: any) {
     console.error("[bot-meta] error:", err?.message);
-    next();
+    res.setHeader("Retry-After", "60");
+    res.status(503).type("html").send('<html lang="es"><head><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contenido temporalmente no disponible</title></head><body><h1>Contenido temporalmente no disponible</h1><p>Intenta de nuevo en unos momentos.</p></body></html>');
   }
 }
 
