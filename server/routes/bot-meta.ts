@@ -170,7 +170,7 @@ function renderShim(m: MetaPayload): string {
     : "";
 
   const jsonLd = m.jsonLd
-    ? `<script type="application/ld+json">${JSON.stringify(m.jsonLd).replace(/</g, "\\u003c")}</script>`
+    ? `<script type="application/ld+json" data-page-schema="true">${JSON.stringify(m.jsonLd).replace(/</g, "\\u003c")}</script>`
     : "";
 
   // Body: paragraphs, each in its own <p>, with the article header + author
