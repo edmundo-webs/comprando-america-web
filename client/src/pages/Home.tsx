@@ -926,7 +926,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-transparent to-transparent" />
         </div>
 
-        <div className="container relative z-10 pt-32 pb-24">
+        <div className="container relative z-10 pt-20 pb-16 md:pt-32 md:pb-24">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -938,40 +938,29 @@ export default function Home() {
               <span className="font-bold text-white">construir?</span>
             </h1>
 
-            <div className="space-y-3 mb-10 text-slate-300 text-lg leading-relaxed max-w-2xl">
-              <p>No todos los empresarios llegan buscando lo mismo.</p>
-              <p>
-                Algunos quieren proteger el patrimonio que construyeron durante
-                años. Otros buscan generar flujo en dólares. Algunos evalúan
-                una estrategia migratoria.
-              </p>
-              <p>
-                Y otros simplemente quieren dejar de tomar decisiones
-                patrimoniales solos.
-              </p>
-            </div>
-
-            <p className="text-slate-400 text-base mb-10 max-w-xl">
-              Comprando América existe para ayudarte a descubrir cuál de esas
-              rutas realmente hace sentido para ti.
+            <p className="mb-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+              Información y acompañamiento para invertir y emprender en Estados Unidos.
+              Explora contenido educativo o habla con el equipo para evaluar tu proyecto
+              y el alcance de una asesoría.
             </p>
 
             <div className="flex flex-wrap gap-4">
               <a href="https://comprandoamerica.com/gps">
                 <Button className="bg-primary hover:bg-blue-600 text-white px-8 py-6 text-base gap-2 shadow-lg shadow-blue-600/25 font-semibold">
-                  Descubre tu ruta patrimonial{" "}
+                  Evalúa tu proyecto{" "}
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </a>
-              <a href="/quienes-somos">
-                <Button
-                  variant="outline"
-                  className="border-slate-500 text-white hover:bg-white/10 px-8 py-6 text-base"
-                >
-                  Conoce cómo pensamos
+              <a href="https://wa.me/523346766178" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" className="border-slate-500 text-white hover:bg-white/10 px-8 py-6 text-base">
+                  Solicitar asesoría
                 </Button>
               </a>
             </div>
+            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/85">
+              <a className="underline underline-offset-4" href="/blog">Explorar contenido gratuito</a>
+              <a className="underline underline-offset-4" href="/quienes-somos">Conoce cómo pensamos</a>
+            </p>
           </motion.div>
         </div>
       </section>
