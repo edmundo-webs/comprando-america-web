@@ -99,7 +99,7 @@ export function NewsletterSignup() {
         Mantente actualizado con las últimas noticias sobre inversión en Estados Unidos
       </p>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form data-clarity-mask="true" onSubmit={handleSubmit} className="space-y-4">
         {error && (
           <div className="bg-red-50 border border-red-200 rounded p-3 flex gap-2">
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />

@@ -116,7 +116,7 @@ export default function ProspectForm({ variant = "dark", title = "Solicita más 
   return (
     <div className={`rounded-xl border p-6 md:p-8 ${bgClass}`}>
       <h3 className="text-2xl font-serif text-white mb-6">{title}</h3>
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form data-clarity-mask="true" onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <Label className="text-white/70 text-sm mb-1.5 block">Nombre *</Label>

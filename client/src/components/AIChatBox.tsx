@@ -188,7 +188,7 @@ export function AIChatBox({
   };
 
   return (
-    <div
+    <div data-clarity-mask="true"
       ref={containerRef}
       className={cn(
         "flex flex-col bg-card text-card-foreground rounded-lg border shadow-sm",
@@ -303,7 +303,7 @@ export function AIChatBox({
       </div>
 
       {/* Input Area */}
-      <form
+      <form data-clarity-mask="true"
         ref={inputAreaRef}
         onSubmit={handleSubmit}
         className="flex gap-2 p-4 border-t bg-background/50 items-end"

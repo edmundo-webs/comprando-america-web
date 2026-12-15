@@ -843,7 +843,7 @@ function RegistroCumbreCompacto() {
     "rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-[#0B1F3A] placeholder:text-[#9CA3AF] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
 
   return (
-    <form onSubmit={onSubmit} className="pt-5 space-y-2.5">
+    <form data-clarity-mask="true" onSubmit={onSubmit} className="pt-5 space-y-2.5">
       <p className="text-primary text-[11px] font-semibold uppercase tracking-wider">
         Registro sin costo
       </p>

@@ -1,7 +1,9 @@
+import AnalyticsPreferences from "./components/AnalyticsPreferences";
+import { isClarityPublicPath } from "./lib/clarity";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch, Redirect } from "wouter";
+import { useLocation, Route, Switch, Redirect } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -132,12 +134,14 @@ function Router() {
 }
 
 function App() {
+  const [path] = useLocation();
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
-          <Router />
+          {isClarityPublicPath(path) ? <Router /> : <div data-clarity-mask="true" data-clarity-excluded-route><Router /></div>}
+          <AnalyticsPreferences />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

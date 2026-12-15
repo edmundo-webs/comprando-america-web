@@ -10,9 +10,14 @@ export default function PrivacyPolicy() {
       <div className="container py-24 max-w-4xl">
         <div className="bg-[oklch(0.12_0.03_250)] rounded-2xl p-8 md:p-12 shadow-2xl border border-white/5">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">Privacy Policy & Cookie Policy</h1>
-          <p className="text-white/50 text-sm mb-8">Last Updated: March 23, 2026</p>
+          <p className="text-white/50 text-sm mb-8">Last Updated: December 14, 2026</p>
           
-          <div className="prose prose-invert prose-sm max-w-none space-y-6 text-white/70">
+          <div className="prose prose-invert prose-sm max-w-none space-y-6 text-white/70 [overflow-wrap:anywhere]"><section data-clarity-notice>
+              <h2 className="text-2xl font-bold text-white mb-3">Optional Microsoft Clarity analytics / Analítica opcional</h2>
+              <p>With your permission, Microsoft Clarity provides heatmaps and session recordings of clicks, scrolling and navigation on the public pages of comprandoamerica.com. It loads only after you choose “Permitir analítica”. Your choice is stored separately in localStorage (ca-clarity-choice-v1). Decline with “Continuar sin analítica” or change your choice using “Preferencias de analítica” at the bottom of public pages. Global Privacy Control and Do Not Track keep Clarity disabled; advertising storage is denied. Withdrawing permission stops collection and removes accessible first-party Clarity cookies. Forms, diagnostic modals and chat blocks are masked. Access, profile, administration and interactive financial/intake routes are excluded. We do not send personal form values as custom analytics data. A contact click does not prove a completed appointment or purchase.</p>
+              <p>Con tu permiso, Microsoft Clarity ofrece mapas de calor y grabaciones de clics, desplazamientos y navegación en las páginas públicas de comprandoamerica.com. Sólo se carga después de elegir “Permitir analítica”. La elección se guarda por separado en localStorage (ca-clarity-choice-v1). Puedes rechazarla con “Continuar sin analítica” o cambiarla en “Preferencias de analítica”, al pie de las páginas públicas. Global Privacy Control y Do Not Track mantienen Clarity desactivado; el almacenamiento publicitario está denegado. Retirar el permiso detiene la recogida y elimina las cookies propias accesibles de Clarity. Los formularios, modales de diagnóstico y bloques de chat están enmascarados. Se excluyen acceso, perfil, administración y rutas interactivas de diagnóstico y registro. No enviamos valores personales de formularios como campos personalizados de analítica. Un clic de contacto no demuestra una cita o compra completada.</p>
+              <p>See / Consulta la <a href="https://privacy.microsoft.com/privacystatement" className="text-primary underline">Microsoft Privacy Statement / Declaración de privacidad de Microsoft</a>.</p>
+            </section>
             <section>
               <h2 className="text-2xl font-bold text-white mb-3">Introduction</h2>
               <p>

@@ -541,7 +541,7 @@ export default function DiagnosticoEstructura({
 
       {/* ═══ Llamada de diagnóstico ═══ */}
       {fase === "llamada" && (
-        <form onSubmit={enviarLlamada} className="space-y-3">
+        <form data-clarity-mask="true" onSubmit={enviarLlamada} className="space-y-3">
           <p className="text-white font-medium">Agendar la llamada de diagnóstico</p>
           <p className="text-slate-400 text-sm">
             Con esto llegamos a la conversación con tu caso ya leído. No hay nada que comprar en la llamada.
