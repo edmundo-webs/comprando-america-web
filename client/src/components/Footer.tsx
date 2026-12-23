@@ -59,6 +59,7 @@ export default function Footer() {
               <li><a href="/podcast" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Podcast</a></li>
               <li><a href="/news" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Noticias</a></li>
               <li><a href="/blog" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Blog</a></li>
+              <li><a href="/for-ai" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Información y fuentes</a></li>
               <li><a href="/eventos" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Eventos</a></li>
               <li><a href="/quienes-somos" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Quiénes Somos</a></li>
               <li><a href={EXTERNAL_LINKS.edmundoTrevino} target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Edmundo Treviño</a></li>

@@ -1,3 +1,5 @@
+import { renderGuide, type Section } from "./publicGuide";
+import { getEpisodesCached } from "./episodes";
 /**
  * SEO endpoints — dynamic sitemap, news sitemap (Google News namespace),
  * and RSS feed. Mounted at the root path BEFORE express.static so they
@@ -21,6 +23,7 @@ const SITE_DESC =
 // Static landings to always include in the sitemap.
 const STATIC_URLS: Array<{ loc: string; priority: string; changefreq: string }> = [
   { loc: "/", priority: "1.0", changefreq: "weekly" },
+  { loc: "/for-ai", priority: "0.6", changefreq: "daily" },
   { loc: "/club-de-inversion-en-estados-unidos", priority: "0.9", changefreq: "weekly" },
   { loc: "/oportunidades-de-inversion-en-estados-unidos", priority: "0.9", changefreq: "weekly" },
   { loc: "/visa-e2-inversionista-usa", priority: "0.9", changefreq: "monthly" },
@@ -246,6 +249,24 @@ ${items.join("\n")}
 
 // ─── router ───────────────────────────────────────────────────────────
 export const seoRouter = Router();
+
+  for (const path of ["/llms.txt", "/for-ai"]) {
+  seoRouter.get(path, async (_req, res) => {
+    const [blog,news,episodes] = await Promise.all([
+      fetchPublishedBlog(20).catch(()=>[]), fetchPublishedNews(20).catch(()=>[]),
+      Promise.race([getEpisodesCached().catch(()=>[]),new Promise<never[]>(resolve=>setTimeout(()=>resolve([]),1500))])
+    ]);
+    const recent = (path:string,items: Array<{title:string;slug:string;publishedAt: Date|string|null}>) =>
+      items.filter(x=>x.title&&x.slug&&(!x.publishedAt || new Date(x.publishedAt).getTime()<=Date.now())).map(x=>({title:x.title,href:"/"+path+"/"+encodeURIComponent(x.slug)}));
+    const sections:Section[]=[
+      {heading:"Artículos recientes",links:recent("blog",blog)},
+      {heading:"Noticias recientes",links:recent("news",news)},
+      {heading:"Episodios recientes",links:episodes.slice(0,6).map(x=>({title:x.title,href:x.url}))},
+    ];
+    const html=path==="/for-ai";
+    res.set("Cache-Control", "public, max-age=300").type(html?"html":"text/plain").send(renderGuide(sections,html));
+  });
+  }
 
 seoRouter.get("/sitemap.xml", async (_req, res) => {
   try {

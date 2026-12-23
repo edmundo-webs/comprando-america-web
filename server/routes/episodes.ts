@@ -58,6 +58,14 @@ async function fetchFeed(): Promise<Episode[]> {
     .filter((e) => e.id && e.title);
 }
 
+export async function getEpisodesCached(): Promise<Episode[]> {
+  if (!cache || Date.now()-cache.at > CACHE_TTL_MS) {
+    try { cache = { at: Date.now(), episodes: await fetchFeed() }; }
+    catch { return cache?.episodes ?? []; }
+  }
+  return cache.episodes;
+}
+
 episodesRouter.get("/api/episodes", async (_req, res) => {
   try {
     if (!cache || Date.now() - cache.at > CACHE_TTL_MS) {
