@@ -194,6 +194,11 @@ export function cartel(url: string | null | undefined): string {
 /** Un evento del CMS en la forma que dibujan el carrusel, la ventana y las páginas. */
 export function aEvento(e: EventoApi): Evento {
   const esCumbre = e.typeSlug === TIPO_CUMBRE;
+  // Confirmación editorial de esta edición. El CMS sigue controlando la
+  // existencia, los horarios, las cancelaciones y cualquier nueva leyenda.
+  const confirmada = esCumbre && !e.cancelled && !e.allDay &&
+    e.slug === "cumbre-digital-monterrey" && e.modalityLabel === "Online" && e.kicker === "Fecha tentativa" &&
+    e.startsAt === "2027-01-16T15:00:00.000Z" && e.endsAt === "2027-01-16T22:00:00.000Z";
   const agenda = e.agenda.map((d) => ({ fecha: d.label, titulo: d.title }));
   return {
     id: e.slug,
@@ -202,18 +207,18 @@ export function aEvento(e: EventoApi): Evento {
     fin: e.endsAt,
     todoElDia: e.allDay,
     tipo: [e.modalityLabel, e.priceLabel].filter(Boolean).join(" · "),
-    kicker: e.kicker ?? undefined,
+    kicker: confirmada ? "3.ª Cumbre Digital" : e.kicker ?? undefined,
     titulo: e.title,
     fecha: e.dateLabel,
-    rango: e.rangeLabel,
-    lugar: e.location || e.platform || "",
+    rango: confirmada ? `Fecha confirmada · ${e.rangeLabel}` : e.rangeLabel,
+    lugar: confirmada ? e.platform || "" : e.location || e.platform || "",
     desc: e.summary ?? "",
     imagen: cartel(e.imageUrl),
     objetivo: e.objective ?? undefined,
     porQue: e.why ?? undefined,
     agenda: agenda.length > 0 ? agenda : undefined,
     bloques: esCumbre ? CUMBRE_BLOQUES : undefined,
-    horario: e.scheduleLabel ?? undefined,
+    horario: confirmada ? "9:00 a. m. a 4:00 p. m. (hora de Ciudad de México)" : e.scheduleLabel ?? undefined,
     cta: esCumbre ? "Ver programa y registrarme" : agenda.length > 0 ? "Ver el programa" : "Ver detalles",
     cancelado: e.cancelled,
     transmision: e.liveStream ? { url: e.liveStream.url, mensaje: e.liveStream.message } : null,

@@ -94,3 +94,26 @@ describe("eventos del CMS", () => {
     expect(JSON.stringify(aEvento(conExtra))).not.toContain("zoom");
   });
 });
+
+describe("Confirmación de la tercera Cumbre Digital", () => {
+  const enero = api({
+    slug: "cumbre-digital-monterrey", kicker: "Fecha tentativa",
+    startsAt: "2027-01-16T15:00:00.000Z", endsAt: "2027-01-16T22:00:00.000Z",
+    rangeLabel: "Sábado 16 de enero de 2027",
+    registrationUrl: "https://example.org/registro", scheduleLabel: "7 horas · 9:00 AM Ciudad de México",
+  });
+  it("confirma la fecha de enero y conserva los datos de registro", () => {
+    expect(aEvento(enero)).toMatchObject({
+      kicker: "3.ª Cumbre Digital", rango: "Fecha confirmada · Sábado 16 de enero de 2027",
+      inicio: enero.startsAt, fin: enero.endsAt, horario: "9:00 a. m. a 4:00 p. m. (hora de Ciudad de México)", registro: enero.registrationUrl,
+    });
+  });
+  it("respeta cancelaciones, reprogramaciones, otras ediciones y actualizaciones del CMS", () => {
+    for (const edit of [{ cancelled: true }, { slug: "otra" }, { typeSlug: "otro" },
+      { startsAt: "2027-01-17T15:00:00.000Z" }, { endsAt: "2027-01-16T23:00:00.000Z" },
+      { allDay: true }, { modalityLabel: "Presencial" }, { kicker: "Pospuesta" }]) {
+      const e = { ...enero, ...edit };
+      expect(aEvento(e)).toMatchObject({ kicker: e.kicker, rango: e.rangeLabel });
+    }
+  });
+});
