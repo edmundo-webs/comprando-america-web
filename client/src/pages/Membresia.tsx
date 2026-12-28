@@ -569,7 +569,7 @@ export default function Membresia() {
                   <h3 className="text-3xl md:text-4xl font-bold text-[#0B1F3A] mb-2">Edmundo Treviño</h3>
                   <p className="text-primary text-sm font-semibold tracking-[0.2em] uppercase mb-6">Director General</p>
                   <p className="text-[#4B5563] text-lg leading-relaxed mb-8">
-                    Es director general y socio principal de 12 empresas en Estados Unidos. En México tiene dos empresas, una comercializadora y otra de servicios. Apasionado por trascender conquistando el mercado americano.
+                    Tiene 14 empresas en Estados Unidos y dos en México. Apasionado por trascender conquistando el mercado americano.
                   </p>
 
                   <ul className="space-y-3 mb-10">
@@ -578,7 +578,7 @@ export default function Membresia() {
                       "Maestría en Sistema Fiscal en Estados Unidos",
                       "10 años de experiencia en contabilidad y administración",
                       "20 años de experiencia en comercio internacional",
-                      "14 empresas en total entre Estados Unidos y México",
+                      "16 empresas en total entre Estados Unidos y México",
                     ].map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
                         <span className="flex-shrink-0 w-5 h-5 rounded-full border border-primary/40 flex items-center justify-center mt-0.5">
