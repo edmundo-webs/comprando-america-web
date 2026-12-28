@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import equipo from "@/content/equipo.json";
 import SEOHead from "@/components/SEOHead";
 import { motion } from "framer-motion";
 import { ArrowRight, Users, Briefcase, Globe, Shield, TrendingUp, CheckCircle2 } from "lucide-react";
@@ -45,6 +47,22 @@ function StatCounter({ value, suffix, label }: { value: number; suffix: string; 
 }
 
 export default function QuienesSomos() {
+  useEffect(() => {
+    function showTeam() {
+      const id = window.location.hash.slice(1);
+      if (!["equipo", "joe", "diego"].includes(id)) return;
+      const element = document.getElementById(id);
+      if (element instanceof HTMLDetailsElement) element.open = true;
+      element?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    const frame = requestAnimationFrame(showTeam);
+    window.addEventListener("hashchange", showTeam);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", showTeam);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0B1F3A] text-white overflow-x-hidden">
       <SEOHead
@@ -275,31 +293,43 @@ export default function QuienesSomos() {
             </div>
           </FadeIn>
 
-          <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+          <div id="equipo" className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto scroll-mt-28">
             {[
               {
+                key: "joe" as const,
                 name: "Joe Faraci",
                 role: "Cofundador de Buying America · Bienes Raíces e Inversiones",
                 photo: "/team/joe.jpg",
                 desc: "Cofundador de Buying America, la empresa hermana de Comprando América. Inversionista inmobiliario con casi tres décadas de experiencia guiando a inversionistas globales hacia propiedades en Estados Unidos. Fundador de Elev8 Wealth.",
               },
               {
+                key: "diego" as const,
                 name: "Diego Alcalá",
-                role: "Cofundador · Operaciones y Relación con Inversionistas",
+                role: "Cofundador · Director de Operaciones y responsable de la relación con inversionistas",
                 photo: "/team/diego.jpg",
                 desc: "Lidera la operación y la relación con los miembros, conectando a la comunidad con las oportunidades y los especialistas correctos.",
               },
             ].map((p, i) => (
               <FadeIn key={p.name} delay={i * 0.1}>
-                <div className="bg-[#0F2847] border border-[#1E3A5F] rounded-2xl p-8 h-full">
+                <div className="bg-[#0F2847] border border-[#1E3A5F] rounded-2xl p-5 sm:p-7 h-full">
                   <div className="flex items-center gap-4 mb-5">
                     <img src={p.photo} alt={p.name} className="w-20 h-20 rounded-full object-cover border-2 border-blue-500/20" />
                     <div>
                       <h3 className="text-xl font-bold text-white">{p.name}</h3>
-                      <p className="text-blue-400 text-xs font-semibold tracking-[0.15em] uppercase mt-1">{p.role}</p>
+                      <p className="text-blue-300 text-sm font-semibold leading-snug mt-1">{p.role}</p>
                     </div>
                   </div>
-                  <p className="text-slate-400 text-sm leading-relaxed">{p.desc}</p>
+                  <p className="text-slate-300 text-base leading-relaxed">{p.desc}</p>
+                  <details id={p.key} className="group mt-4 border-t border-slate-600 scroll-mt-72">
+                    <summary className="cursor-pointer text-blue-200 py-3 font-semibold">
+                      <span className="group-open:hidden">Leer biografía</span>
+                      <span className="hidden group-open:inline">Cerrar biografía</span>
+                      <span className="sr-only"> de {p.name}</span>
+                    </summary>
+                    {equipo[p.key].map(texto => (
+                      <p key={texto} className="text-slate-100 leading-relaxed mb-4">{texto}</p>
+                    ))}
+                  </details>
                 </div>
               </FadeIn>
             ))}

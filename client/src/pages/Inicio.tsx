@@ -250,7 +250,7 @@ const TEAM = [
     name: "Joe Faraci",
     role: "Inversionista en Bienes Raíces",
     photo: JOE_PHOTO,
-    aporta: "28 años de experiencia y más de 250 propiedades operando, especializado en construir riqueza transgeneracional con bienes raíces.",
+    aporta: "Más de 29 años de experiencia y más de 250 propiedades operando, especializado en construir riqueza transgeneracional con bienes raíces.",
     decisiones: "Qué vehículo inmobiliario tiene sentido según tu perfil patrimonial y tu horizonte de tiempo.",
   },
   {

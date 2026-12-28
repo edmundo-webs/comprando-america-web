@@ -268,8 +268,15 @@ const EXPERTS = [
     img: "https://lh3.googleusercontent.com/d/1Um6fwMpl_mMyAZWmF1hWVdnLYpJCp0Kz=w800",
   },
   {
+    name: "Diego Alcalá",
+    decision: "Dirección de operaciones y relación con inversionistas. Análisis financiero y gestión de riesgos.",
+    img: "/team/diego.jpg",
+    bio: "diego",
+  },
+  {
     name: "Joe Faraci",
-    decision: "Operación e inversión inmobiliaria. 250+ propiedades. 28 años en el mercado.",
+    bio: "joe",
+    decision: "Operación e inversión inmobiliaria. 250+ propiedades. Más de 29 años en el mercado.",
     img: "https://res.cloudinary.com/dgruohz6f/image/upload/v1773439173/comprando-america/SLCApXDNVruIMYzi.jpg",
   },
   {
@@ -1160,7 +1167,7 @@ export default function Home() {
           3. EXPERTOS — Equipo multidisciplinario
           ¿En qué tipo de decisiones acompaña al empresario?
       ══════════════════════════════════════════════════════ */}
-      <section className="bg-[#0E2544] py-20 md:py-28">
+      <section id="equipo" className="bg-[#0E2544] py-20 md:py-28 scroll-mt-20">
         <div className="container">
           <FadeIn>
             <div className="text-center mb-14">
@@ -1168,21 +1175,21 @@ export default function Home() {
                 Equipo multidisciplinario
               </p>
               <h2 className="text-3xl md:text-4xl text-white mb-4">
-                Un equipo. Ocho perspectivas. Una sola dirección.
+                ¿Quién te acompaña en cada decisión?
               </h2>
               <p className="text-slate-400 text-lg max-w-xl mx-auto">
-                No un directorio de especialistas. Un equipo que trabaja junto
-                para que el empresario tome mejores decisiones.
+                Conoce a las nueve personas que te acompañan en temas de negocios, inversión y patrimonio.
               </p>
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
             {EXPERTS.map((expert, i) => {
               const isActive = activeExpert === i;
               return (
                 <FadeIn key={i} delay={i * 0.05}>
                   <motion.button
+                    aria-expanded={isActive}
                     onClick={() => setActiveExpert(isActive ? null : i)}
                     whileHover={{ y: -3 }}
                     whileTap={{ scale: 0.97 }}
@@ -1230,12 +1237,17 @@ export default function Home() {
                       )}
                     </AnimatePresence>
                   </motion.button>
+                  {isActive && expert.bio && (
+                    <a href={`/quienes-somos#${expert.bio}`} className="block text-center text-blue-200 font-semibold py-3 text-sm underline underline-offset-4">
+                      Leer biografía de {expert.name}
+                    </a>
+                  )}
                 </FadeIn>
               );
             })}
           </div>
           <FadeIn>
-            <p className="text-center text-slate-600 text-sm mt-6">
+            <p className="text-center text-slate-300 text-sm mt-6">
               Selecciona a un experto para ver en qué decisiones acompaña.
             </p>
           </FadeIn>

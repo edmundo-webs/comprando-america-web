@@ -57,7 +57,7 @@ const ramas = [
 ];
 
 const expertos = [
-  { name: "Joe Faraci", role: "Inversionista en Bienes Raíces", photo: "https://res.cloudinary.com/dgruohz6f/image/upload/v1773439173/comprando-america/SLCApXDNVruIMYzi.jpg", bio: "Propietario de 250+ propiedades con 28 años de experiencia. Especialista en crear riqueza transgeneracional con Real Estate en Estados Unidos." },
+  { name: "Joe Faraci", role: "Inversionista en Bienes Raíces", photo: "https://res.cloudinary.com/dgruohz6f/image/upload/v1773439173/comprando-america/SLCApXDNVruIMYzi.jpg", bio: "Propietario de 250+ propiedades con más de 29 años de experiencia. Especialista en crear riqueza transgeneracional con Real Estate en Estados Unidos." },
   { name: "Tomás Resendez", role: "Abogado de Inmigración", photo: "https://res.cloudinary.com/dgruohz6f/image/upload/v1782674490/tts-news/eyuxiu9xuevkwulfcf2j.jpg", bio: "Especialista en inmigración corporativa con experiencia representando a Fortune 100. Bilingüe, ofrece asesoramiento legal claro y preciso." },
   { name: "Daniel Palacios", role: "Contador CPA y Fiscalista", photo: "https://res.cloudinary.com/dgruohz6f/image/upload/v1790785590/tts-news/f30onwqy75s7picht00b.jpg", bio: "Especialista en contabilidad empresarial y planeación fiscal. Experto asesorando a empresas y particulares con socios latinos." },
   { name: "Aubrey Dwyer", role: "Abogada Corporativa", photo: "https://res.cloudinary.com/dgruohz6f/image/upload/v1773439166/comprando-america/QZAlYTAoaVokeCSo.jpg", bio: "Especializada en apertura de empresas, contratos y trademarks. Graduada de la Facultad de Derecho de la Universidad de Oklahoma." },
