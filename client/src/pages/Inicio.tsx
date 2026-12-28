@@ -243,7 +243,7 @@ const TEAM = [
     name: "Edmundo Treviño",
     role: "Fundador y CEO",
     photo: EDMUNDO_PHOTO,
-    aporta: "Más de 20 años operando entre México y Estados Unidos, y la experiencia de haber fundado y operado más de 9 empresas activas en ambos países.",
+    aporta: "Más de 20 años de experiencia entre México y Estados Unidos. Es director general y socio principal de 12 empresas en Estados Unidos. En México tiene dos empresas, una comercializadora y otra de servicios.",
     decisiones: "Cómo estructurar, operar y escalar un negocio en Estados Unidos sin repetir los errores que ya cuestan caro.",
   },
   {

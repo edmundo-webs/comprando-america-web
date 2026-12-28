@@ -225,7 +225,7 @@ export default function QuienesSomos() {
                   <h3 className="text-3xl md:text-4xl font-bold text-white mb-2">Edmundo Treviño</h3>
                   <p className="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-6">Fundador y Director General</p>
                   <p className="text-slate-300 text-lg leading-relaxed mb-8">
-                    Empresario serial, fundador y CEO de 9 empresas operando en Estados Unidos. Más de dos décadas de experiencia en comercio internacional y adquisiciones transfronterizas.
+                    Es director general y socio principal de 12 empresas en Estados Unidos. En México tiene dos empresas, una comercializadora y otra de servicios. Más de dos décadas de experiencia en comercio internacional y adquisiciones transfronterizas.
                   </p>
 
                   <ul className="space-y-3 mb-10">
@@ -234,7 +234,7 @@ export default function QuienesSomos() {
                       "Maestría en Sistema Fiscal en Estados Unidos",
                       "10 años de experiencia en contabilidad y administración",
                       "20 años de experiencia en comercio internacional",
-                      "Más de 8 empresas operando en Estados Unidos y México",
+                      "14 empresas en total entre Estados Unidos y México",
                     ].map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
                         <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
