@@ -241,24 +241,111 @@ const RUTAS = [
 /* ─── Casos reales ─── */
 const CASOS = [
   {
-    perfil: "Empresario de manufactura · México · Capital: $98k USD",
-    objetivo: "Proteger patrimonio en dólares sin migrar.",
-    ruta: "Apertura de LLC en Florida + inversión inmobiliaria en programa de renta garantizada.",
-    resultado: "Flujo mensual en dólares desde el primer trimestre. Patrimonio desvinculado del peso.",
+    "title": "La visa sin soltar su empresa en México",
+    "body": [
+      "Empresaria mexicana con su negocio en marcha. Quería la visa de inversionista, pero no podía dejar su empresa para arrancar otra desde cero, ni arriesgar su capital en un giro desconocido.",
+      "Le presentamos un negocio de APUs (equipos de energía auxiliar para tractocamiones) en Texas: constituyó su LLC, quedó como socia mayoritaria y directora general, y preparamos el plan de negocios que acompañó su solicitud. El día a día lo lleva el equipo técnico de la propia empresa.",
+      "Hoy tiene su visa aprobada y dirige un negocio en Estados Unidos sin haber descuidado el de México."
+    ],
+    "category": "Operación en dos países"
   },
   {
-    perfil: "Empresario de servicios · México · Capital: $150k USD",
-    objetivo: "Migrar con visa de inversionista y operar en Houston, Texas.",
-    ruta: "Visa E-2 vinculada a la adquisición de un negocio en el sector automotriz.",
-    resultado: "Visa aprobada en 4 meses. Negocio operando. Familia con estatus migratorio.",
+    "title": "Socio de un negocio que ya sabe operar",
+    "body": [
+      "Empresario mexicano que buscaba la visa de inversionista sin apostar su capital a un negocio nuevo y sin historial.",
+      "Invirtió en la expansión del negocio de Edmundo Treviño: constituyó su LLC, que entró como accionista y cuidamos la trazabilidad de sus fondos de principio a fin.",
+      "Hoy tiene su visa aprobada y es socio de un negocio respaldado por un equipo que ya opera en Houston, Dallas y Monterrey."
+    ],
+    "category": "Inversión en una empresa"
   },
   {
-    perfil: "Ejecutivo corporativo · México · Capital: $120k USD",
-    objetivo: "Construir patrimonio fuera de México con estructura real.",
-    ruta: "LLC + cuenta bancaria en Florida + participación en Fondo de Tierra Estratégica.",
-    resultado: "Inversión activa en dólares. Primer Deal Day cerrado como co-inversionista.",
+    "title": "Su negocio mexicano, ahora también en Estados Unidos",
+    "body": [
+      "Empresario con un negocio probado en México. Quería llevarlo a Estados Unidos y obtener la visa con su propia empresa, no con una ajena.",
+      "Lo acompañamos en todo el proceso de establecerla, desde la estructura hasta la solicitud de visa.",
+      "Hoy su negocio opera en Estados Unidos y él tiene su visa de inversionista aprobada."
+    ],
+    "category": "Expansión empresarial"
   },
+  {
+    "title": "De vender su empresa a un patrimonio en dólares",
+    "body": [
+      "Inversionista mexicano que vendió su empresa y tenía capital por colocar. Quería bienes raíces en Estados Unidos sin concentrar todo en una sola ciudad.",
+      "Armamos con él, propiedad por propiedad, un portafolio enfocado en vivienda asequible y repartido en distintas geografías.",
+      "Pasó de depender de un solo negocio a tener un portafolio diversificado en Estados Unidos."
+    ],
+    "category": "Bienes raíces"
+  }
 ];
+
+function Historias() {
+  useEffect(() => {
+    const section = document.getElementById("historias");
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      section.toggleAttribute("data-leyendo", entry.isIntersecting);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mostrar = () => {
+      const id = window.location.hash.slice(1);
+      if (!/^(historias|caso-[1-4]|equipo)$/.test(id)) return;
+      const destino = document.getElementById(id);
+      if (destino instanceof HTMLDetailsElement) destino.open = true;
+      destino?.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    const frame = requestAnimationFrame(mostrar);
+    window.addEventListener("hashchange", mostrar);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", mostrar);
+    };
+  }, []);
+
+  return (
+    <div className="max-w-3xl mx-auto">
+      <style>{`@media (max-width: 960px) {
+        body:has(#historias[data-leyendo]) a.fixed[aria-label="WhatsApp"] { visibility: hidden; }
+      }`}</style>
+      {CASOS.map(({ title, category, body }, i) => (
+        <details key={title} id={`caso-${i + 1}`} name="historias-miembros"
+          onToggle={event => {
+            const item = event.currentTarget;
+            if (item.open && item.getBoundingClientRect().top < 84) {
+              item.scrollIntoView({ block: "start", behavior: "instant" });
+            }
+          }}
+          className="group border-b border-slate-300 scroll-mt-28">
+          <summary className="flex cursor-pointer items-center gap-4 py-5 list-none [&::-webkit-details-marker]:hidden hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600">
+            <span className="text-blue-600 text-2xl tabular-nums">0{i + 1}</span>
+            <span className="flex-1">
+              <span className="block text-xs text-slate-600 font-semibold tracking-wider uppercase mb-1">{category}</span>
+              <span className="block text-lg sm:text-xl leading-snug font-bold">{title}</span>
+            </span>
+            <ChevronDown aria-hidden="true" className="shrink-0 text-blue-600 group-open:rotate-180" />
+          </summary>
+          <div className="pb-6 sm:pl-12">
+            {body.map((texto, j) => (
+              <div key={j} className={j === 2 ? "p-5 bg-blue-50 border-l-2 border-blue-600" : "mb-5 pl-4 border-l-2 border-blue-200"}>
+                <h3 className="text-blue-700 text-sm font-bold mb-1">
+                  {["El reto", i === 0 ? "Cómo la acompañamos" : "Cómo lo acompañamos", "El resultado"][j]}
+                </h3>
+                <p className="text-slate-800 leading-relaxed">{texto}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+      <a className="flex items-center justify-between mt-6 py-3 px-5 rounded-lg font-semibold bg-primary text-white hover:bg-blue-700" href="/quienes-somos#equipo">
+        Conoce al equipo <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <p className="mt-5 text-sm leading-relaxed text-slate-600">Historias reales de miembros. Omitimos nombres y datos identificables por privacidad. Cada caso es distinto y la aprobación de una visa depende de la autoridad migratoria.</p>
+    </div>
+  );
+}
 
 /* ─── Expertos ─── */
 const EXPERTS = [
@@ -1256,71 +1343,22 @@ export default function Home() {
 
       {/* ══════════════════════════════════════════════════════
           4. CASOS REALES
-          Perfil → Objetivo → Ruta → Resultado
+          Historias de miembros
       ══════════════════════════════════════════════════════ */}
-      <section className="bg-white py-20 md:py-28">
-        <div className="container">
-          <FadeIn>
-            <div className="text-center mb-14">
-              <p className="text-primary text-sm font-semibold tracking-[0.25em] uppercase mb-4 font-mono">
-                Casos reales
-              </p>
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">
-                Empresarios que encontraron su ruta
+      <section id="historias" className="bg-[#F5F7FA] text-[#0B1F3A] pb-16 md:pb-24 scroll-mt-20" aria-labelledby="historias-titulo">
+        <div className="bg-[#0B1F3A] text-white py-10 md:py-14 mb-4">
+          <div className="container">
+            <div className="max-w-3xl mx-auto">
+              <p className="text-blue-300 text-xs font-bold tracking-[0.18em] uppercase mb-3">Historias de miembros</p>
+              <h2 id="historias-titulo" className="text-3xl sm:text-4xl font-semibold leading-tight">
+                Empresarios que <span className="text-blue-300">encontraron su ruta</span>
               </h2>
-              <p className="text-[#6B7280] text-lg max-w-xl mx-auto">
-                Historias reales de cómo empresarios distintos encontraron
-                caminos distintos dentro del mismo ecosistema.
-              </p>
+              <p className="text-slate-200 mt-3">¿Qué querían lograr y cómo lo hicieron? Elige una historia para conocer sus decisiones.</p>
             </div>
-          </FadeIn>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {CASOS.map((caso, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <div className="bg-[#F5F7FA] border border-gray-200 rounded-2xl overflow-hidden h-full">
-                  {/* Header */}
-                  <div className="bg-[#0B1F3A] px-6 py-5">
-                    <p className="text-blue-400 text-xs font-mono uppercase tracking-widest mb-1">
-                      Perfil
-                    </p>
-                    <p className="text-white text-sm font-semibold leading-snug">
-                      {caso.perfil}
-                    </p>
-                  </div>
-                  {/* Flow */}
-                  <div className="p-6 space-y-5">
-                    {[
-                      { label: "Objetivo", value: caso.objetivo },
-                      { label: "Ruta elegida", value: caso.ruta },
-                      { label: "Resultado", value: caso.resultado },
-                    ].map((step, j) => (
-                      <div key={j} className="flex gap-4">
-                        <div className="flex flex-col items-center shrink-0">
-                          <div className="w-7 h-7 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
-                            <span className="text-primary text-xs font-bold">
-                              {j + 1}
-                            </span>
-                          </div>
-                          {j < 2 && (
-                            <div className="w-px flex-1 bg-gray-200 my-1" />
-                          )}
-                        </div>
-                        <div className="pb-2">
-                          <p className="text-[#6B7280] text-xs font-semibold uppercase tracking-widest mb-1">
-                            {step.label}
-                          </p>
-                          <p className="text-[#374151] text-sm leading-relaxed">
-                            {step.value}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
           </div>
+        </div>
+        <div className="container">
+          <Historias />
 
           <FadeIn>
             <div className="text-center mt-10">
