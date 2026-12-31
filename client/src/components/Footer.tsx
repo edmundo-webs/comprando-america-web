@@ -97,10 +97,11 @@ export default function Footer() {
           <p className="text-white/30 text-sm">
             © {new Date().getFullYear()} Comprando América. Todos los derechos reservados.
           </p>
-          <div className="flex gap-6">
+          <div className="grid grid-cols-2 items-center justify-center gap-x-4 gap-y-2 min-[375px]:flex min-[375px]:flex-wrap sm:gap-x-6">
             <a href="/privacidad" className="text-white/30 hover:text-white/60 text-sm transition-colors">Privacidad</a>
             <a href="/terminos" className="text-white/30 hover:text-white/60 text-sm transition-colors">Términos</a>
             <a href="/disclaimers" className="text-white/30 hover:text-white/60 text-sm transition-colors">Disclaimers</a>
+            <a href="/contacto" lang="en" className="text-white/70 hover:text-white text-sm transition-colors">About Us</a>
           </div>
         </div>
       </div>

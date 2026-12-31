@@ -22,6 +22,7 @@ import BienesRaices from "./pages/BienesRaices";
 import Formacion from "./pages/Formacion";
 import EstructuraInversion from "./pages/EstructuraInversion";
 import ExpansionInternacional from "./pages/ExpansionInternacional";
+import Contacto from "./pages/Contacto";
 import QuienesSomos from "./pages/QuienesSomos";
 import Podcast from "./pages/Podcast";
 import News from "./pages/News";
@@ -68,6 +69,7 @@ function Router() {
       <Route path="/estructura-de-inversion-en-usa" component={EstructuraInversion} />
       <Route path="/visa-e2-inversionista-usa" component={VisaE2} />
       <Route path="/expansion-internacional-empresas" component={ExpansionInternacional} />
+      <Route path="/contacto" component={Contacto} />
       <Route path="/quienes-somos" component={QuienesSomos} />
       <Route path="/podcast" component={Podcast} />
       <Route path="/news" component={News} />

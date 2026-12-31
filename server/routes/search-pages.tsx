@@ -42,12 +42,14 @@ export function searchPages(req: Request, res: Response, next: NextFunction) {
  } catch(error) { console.error("[search-pages] render failed",error);next(error); }
 }
 
+import Contacto, { CONTACT_SEO } from "../../client/src/pages/Contacto";
 import Home, { PAGE_SEO } from "../../client/src/pages/Home";
 import VisaE2 from "../../client/src/pages/VisaE2";
 import EstructuraInversion, { PAGE_SEO as STRUCTURE_SEO } from "../../client/src/pages/EstructuraInversion";
 import { INVESTOR_SEO, INVESTOR_SCHEMA } from "../../shared/investor-search";
 const SITE="https://comprandoamerica.com", BRAND="Comprando América", IMAGE="https://res.cloudinary.com/dgruohz6f/image/upload/v1773439317/comprando-america/smuMGomxJclpEXzg.png";
 const PAGES: Record<string,{title:string;description:string;schema?:object;element:React.ReactNode}> = {
+ [CONTACT_SEO.path]: {...CONTACT_SEO,element:<Contacto/>},
  "/": {...PAGE_SEO,element:<Home/>},
  [CLUB_SEO.path]: {...CLUB_SEO,element:<ClubInversion/>},
  [OPPORTUNITIES_SEO.path]: {...OPPORTUNITIES_SEO,element:<Oportunidades/>},

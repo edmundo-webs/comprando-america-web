@@ -40,6 +40,7 @@ const STATIC_URLS: Array<{ loc: string; priority: string; changefreq: string }> 
   { loc: "/formacion", priority: "0.7", changefreq: "monthly" },
   { loc: "/expansion-internacional-empresas", priority: "0.7", changefreq: "monthly" },
   { loc: "/podcast", priority: "0.6", changefreq: "monthly" },
+  { loc: "/contacto", priority: "0.6", changefreq: "monthly" },
   { loc: "/quienes-somos", priority: "0.6", changefreq: "monthly" },
   { loc: "/recursos", priority: "0.6", changefreq: "monthly" },
   { loc: "/membresia", priority: "0.7", changefreq: "monthly" },
