@@ -274,16 +274,16 @@ export default function NewsArticle() {
 
             {/* CTA Section */}
             <div className="mt-12 bg-gradient-to-r from-primary/10 to-gold/10 border border-blue-500/20 rounded-2xl p-8 md:p-10">
-              <div className="flex items-start gap-4">
+              <div className="flex flex-col sm:flex-row items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-blue-500/15 text-primary flex items-center justify-center shrink-0">
                   {cta.icon}
                 </div>
-                <div>
+                <div className="min-w-0 w-full">
                   <h3 className="text-xl md:text-2xl font-serif text-white mb-3">{cta.title}</h3>
                   <p className="text-white/60 leading-relaxed mb-6">{cta.description}</p>
-                  <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                     <Link href={cta.link}>
-                      <Button className="bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-5 text-base gap-2">
+                      <Button className="bg-primary hover:bg-primary/90 text-white font-semibold max-w-full whitespace-normal h-auto px-5 py-3 text-base gap-2">
                         {cta.buttonText} <ArrowRight className="w-4 h-4" />
                       </Button>
                     </Link>
@@ -296,7 +296,7 @@ export default function NewsArticle() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <Button variant="outline" className="border-[#2A4A6B] text-white hover:bg-[#1E3A5F] px-6 py-5 text-base">
+                      <Button variant="outline" className="border-[#2A4A6B] text-white hover:bg-[#1E3A5F] max-w-full whitespace-normal h-auto px-5 py-3 text-base">
                         Solicitar Información
                       </Button>
                     </a>
