@@ -10,7 +10,7 @@ const phone = "+1 (832) 370-4670";
 const telephone = phone.replace(/[^+0-9]/g, "");
 const address = {
   "@type": "PostalAddress",
-  streetAddress: "1362 Sheffield Blvd",
+  streetAddress: "1370 Sheffield Blvd",
   addressLocality: "Houston",
   addressRegion: "TX",
   postalCode: "77015",
