@@ -1,3 +1,4 @@
+import { limitarClicGps } from "./_core/gpsAnalytics";
 import { publicArticle } from "./routes/editorial";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
@@ -550,7 +551,7 @@ export const appRouter = router({
           .where(input.cta ? dsql`${ctaClicks.cta} = ${input.cta}` : undefined)
           .orderBy(desc(ctaClicks.createdAt))
           .limit(input.limit);
-        return rows;
+        return rows.map(limitarClicGps);
       }),
   }),
 

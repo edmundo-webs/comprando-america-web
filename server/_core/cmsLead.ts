@@ -1,3 +1,4 @@
+import { GPS_ORIGEN } from "../../shared/gps";
 import { ENV } from "./env";
 
 /**
@@ -14,7 +15,9 @@ import { ENV } from "./env";
  *                         funcionando el día que el CMS lo exija.
  *   /api/public/v1/leads  Boletín. Exige el token y etiqueta "newsletter".
  *
- * Si el CMS no responde se reintenta en segundo plano y al visitante se le dice
+ * Excepción GPS: no registrar datos del contacto ni de la ficha, ni permitir
+ * reintentos de una ficha antigua después de guardar su actualización.
+ * Para los demás formularios, si el CMS no responde se reintenta en segundo plano y al visitante se le dice
  * que su mensaje se recibió. Si al final no entra, el envío completo queda en
  * el registro del servidor —no en una base de datos— para recuperarlo a mano.
  *
@@ -72,6 +75,15 @@ export async function intentarEnvio(
       body: JSON.stringify(cuerpo),
       signal: AbortSignal.timeout(TIEMPO_MAXIMO_MS),
     });
+    if (res.ok && cuerpo.sourceSlug === GPS_ORIGEN && cuerpo.stage === "complete") {
+      // El CMS responde 202 cuando retiene el registro para revisión.
+      if (res.status === 202) return { entregado: false, status: 202, error: "en revisión", reintentable: false };
+      const ack = await res.json().catch(() => null);
+      if (![200, 201].includes(res.status) || ack?.success !== true ||
+          !Number.isSafeInteger(ack?.contactId) || ack.contactId <= 0) {
+        return { entregado: false, status: res.status, error: "sin confirmación", reintentable: false };
+      }
+    }
     if (res.ok) return { entregado: true, status: res.status };
     const texto = await res.text().catch(() => "");
     const ocupado = esOcupado(res.status, res.headers.get("retry-after"), texto);
@@ -100,7 +112,12 @@ export function esOcupado(status: number, retryAfter: string | null, cuerpo: str
 }
 
 function registrarFallo(ruta: RutaCms, cuerpo: Record<string, unknown>, r: Extract<ResultadoEnvio, { entregado: false }>) {
-  // El cuerpo va completo a propósito: es la única copia del lead que no llegó
+  if (cuerpo.sourceSlug === GPS_ORIGEN || cuerpo.gpsFicha != null) {
+    // Un error del CMS también podría contener los valores que rechazó.
+    console.error("[cms-lead] GPS sin confirmar", r.status ?? "sin respuesta");
+    return;
+  }
+  // Para los demás formularios el cuerpo va completo a propósito: es la única copia del lead que no llegó
   // (CLAUDE.md §2). Se busca en el registro de Render por "ENVIO FALLIDO".
   console.error(
     `[cms-lead] ENVIO FALLIDO ${ruta} status=${r.status ?? "sin respuesta"} error=${r.error}`,
@@ -134,6 +151,16 @@ export async function enviarAlCms(
   }
 
   let primero = await intentarEnvio(ruta, cuerpo, fetchImpl);
+  if (cuerpo.sourceSlug === GPS_ORIGEN && cuerpo.stage === "complete") {
+    // El navegador serializa las versiones con el mismo quizSessionId. Un
+    // reintento acotado aquí evita que uno diferido sobrescriba datos nuevos.
+    if (!primero.entregado && (primero.ocupado || primero.reintentable)) {
+      await esperar(primero.esperaMs ?? 1000);
+      primero = await intentarEnvio(ruta, cuerpo, fetchImpl);
+    }
+    if (!primero.entregado && primero.status !== 202) registrarFallo(ruta, cuerpo, primero);
+    return primero;
+  }
   // CMS ocupado: se espera lo que pide y se reintenta una sola vez.
   if (!primero.entregado && primero.ocupado) {
     await esperar(primero.esperaMs ?? ESPERA_OCUPADO_MAX_MS);

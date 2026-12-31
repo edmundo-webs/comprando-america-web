@@ -10,6 +10,7 @@
  * "código de país pendiente" en los datos del formulario, que el CMS guarda
  * como nota visible del contacto.
  */
+import { GPS_ORIGEN } from "../../shared/gps";
 import { Router } from "express";
 import { esE164Valido } from "../../shared/telefono";
 import { ESPERA_OCUPADO_MAX_MS, MENSAJE_OCUPADO, enviarAlCms } from "../_core/cmsLead";
@@ -162,6 +163,12 @@ leadsRouter.post("/api/leads", async (req, res) => {
   // La IP del visitante, para el límite de registros por IP del CMS.
   const clientIp = ipDelVisitante(req);
   const r = await enviarAlCms("/api/public/leads", { ...preparado.cuerpo, ...(clientIp ? { clientIp } : {}) });
+  if (preparado.cuerpo.sourceSlug === GPS_ORIGEN && preparado.cuerpo.stage === "complete") {
+    res.set("Cache-Control", "no-store");
+    if (r.entregado) return res.json({ ok: true, entregado: true });
+    if (r.status === 202) return res.status(202).json({ ok: true, entregado: false });
+    return res.status(r.ocupado ? 503 : 502).json({ ok: false, entregado: false });
+  }
   // CMS ocupado aun después del único reintento: se le pide al visitante que
   // lo intente en unos segundos (el formulario muestra el mensaje).
   if (!r.entregado && r.ocupado) {

@@ -56,7 +56,7 @@ afterAll(() => {
 
 beforeEach(() => {
   cms.mockReset();
-  cms.mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 201 }));
+  cms.mockImplementation(async () => Response.json({ success: true, contactId: 42 }, { status: 201 }));
   vi.stubGlobal("fetch", cms);
 });
 
@@ -393,5 +393,58 @@ describe("/api/track/diagnostic ya no guarda", () => {
     });
     expect(await res.json()).toEqual({ ok: true, stored: false });
     expect(createPool).not.toHaveBeenCalled();
+  });
+});
+
+describe("GPS · privacidad y acuse de la ficha", () => {
+  const ficha = {
+    name: "Prueba", email: "prueba@example.invalid", sourceSlug: "web_ca_gps",
+    stage: "complete", quizSessionId: "prueba-local",
+    gpsFicha: { perfil: { capital: "rango-privado" }, respuestas: { notasAdicionales: "secreto-ficticio" } },
+  };
+
+  it.each([200, 201])("confirma %s con contacto sin revelar su ID al navegador", async (status) => {
+    cms.mockResolvedValueOnce(Response.json({ success: true, contactId: 42 }, { status }));
+    const res = await enviarFormulario(ficha);
+    expect(await res.json()).toEqual({ ok: true, entregado: true });
+    expect(llamadaAlCms().cuerpo.gpsFicha).toEqual(ficha.gpsFicha);
+  });
+
+  it("un registro retenido no genera un segundo envío ni da la ficha por guardada", async () => {
+    cms.mockResolvedValueOnce(Response.json({ success: true, received: true }, { status: 202 }));
+    const res = await enviarFormulario(ficha);
+    expect(res.status).toBe(202);
+    expect(await res.json()).toEqual({ ok: true, entregado: false });
+    expect(cms).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([200, 400, 500])("fallo o acuse incompleto %s sin ficha, datos ni respuesta del CMS en el registro", async (status) => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const programar = vi.fn();
+      const fake = vi.fn(async () => Response.json({ success: true, ...ficha }, { status }));
+      const r = await cmsLead.enviarAlCms("/api/public/leads", ficha, { fetchImpl: fake, programar, esperar: async () => {} });
+      expect(r.entregado).toBe(false);
+      expect(fake).toHaveBeenCalledTimes(status === 500 ? 2 : 1);
+      expect(programar).not.toHaveBeenCalled();
+      expect(spy.mock.calls).toEqual([["[cms-lead] GPS sin confirmar", status]]);
+    } finally { spy.mockRestore(); }
+  });
+
+  it("recupera un fallo temporal conservando el identificador del diagnóstico", async () => {
+    const fake = vi.fn().mockRejectedValueOnce(new Error("sin conexión"))
+      .mockResolvedValueOnce(Response.json({ success: true, contactId: 42 }));
+    const r = await cmsLead.enviarAlCms("/api/public/leads", ficha, { fetchImpl: fake, esperar: async () => {} });
+    expect(r.entregado).toBe(true);
+    expect(fake.mock.calls[0][1].body).toEqual(fake.mock.calls[1][1].body);
+  });
+
+  it("protege el contacto parcial incluso si el CMS devuelve sus datos en un error", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      cms.mockResolvedValueOnce(Response.json(ficha, { status: 400 }));
+      await enviarFormulario({ ...ficha, stage: "partial", gpsFicha: null });
+      expect(spy.mock.calls).toEqual([["[cms-lead] GPS sin confirmar", 400]]);
+    } finally { spy.mockRestore(); }
   });
 });

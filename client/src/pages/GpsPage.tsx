@@ -1,9 +1,10 @@
 // Diagnóstico de Inversión — página principal en /diagnostico
 import React, { useState, useEffect, useRef } from "react";
-import { WHATSAPP_PHONE } from "@/lib/whatsapp";
+import { GPS_AVISO, GPS_CTA } from "@shared/gps";
+import { getWhatsAppUrl, WHATSAPP_PHONE } from "@/lib/whatsapp";
 import { AnimatePresence, motion } from "framer-motion";
 import { sendCtaClick } from "@/lib/tracking";
-import { postCrmLead } from "@/lib/crm";
+import { enviarLead, postCrmLead, type EnvioLead } from "@/lib/crm";
 import CampoTelefono from "@/components/CampoTelefono";
 import { telefonoAE164, TELEFONO_VACIO, type Telefono } from "@shared/telefono";
 import { trackPageVisit } from "@/lib/journey";
@@ -150,7 +151,7 @@ const DIAGNOSTICO_RESPUESTAS: Record<string, string> = {
 };
 
 // Labels de las áreas de interés seleccionables en "Estación 3 · Estructura" — reutilizadas
-// en "Tu Ficha GPS Estratégica", el resumen de WhatsApp y el payload de gpsFicha para no re-traducir slugs.
+// en "Tu Ficha GPS Estratégica" y el payload de gpsFicha para no re-traducir slugs.
 const AREA_LABELS: Record<string, string> = {
   "estructura-legal": "Estructura legal y fiscal",
   "flujo-pasivo": "Flujo pasivo",
@@ -434,7 +435,7 @@ function FlowTopBar({ screen, totalScreens, onBack }: { screen: number; totalScr
       {/* Step counter + back */}
       <div style={{ display: "flex", alignItems: "center", gap: "10px", pointerEvents: "auto" }}>
         {screen > 1 && screen <= 5 && (
-          <span style={{ fontFamily: "'Inter',sans-serif", fontSize: "11px", fontWeight: 600, color: "#4A6580" }}>Paso {screen - 1} de 5</span>
+          <span style={{ fontFamily: "'Inter',sans-serif", fontSize: "11px", fontWeight: 600, color: "#4A6580" }}>Paso {screen} de 5</span>
         )}
         {canGoBack && (
           <button onClick={onBack} style={{ display: "flex", alignItems: "center", gap: "6px", background: `${NAVY_CARD}CC`, backdropFilter: "blur(8px)", border: `1px solid ${NAVY_BORDER}`, borderRadius: "20px", padding: "7px 14px", cursor: "pointer", color: "#8FA5C0", fontFamily: "'Inter',sans-serif", fontSize: "12px", fontWeight: 600, letterSpacing: "0.04em", transition: "all 0.2s" }}
@@ -572,7 +573,7 @@ function Screen2({ onNext }: { onNext: (id: string) => void }) {
     <div style={{ position: "relative", minHeight: "100dvh", background: NAVY, display: "flex", alignItems: "center", justifyContent: "center", padding: "88px 24px 120px", overflow: "hidden" }}>
       <CinematicPhotoBg src={PHOTOS.business} intensity={0.08} />
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "600px" }}>
-        <StepIndicator current={1} total={5} />
+        <StepIndicator current={3} total={5} />
         <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.2em", color: GOLD, textTransform: "uppercase", marginBottom: "12px" }}>Entendido.</p>
         <h2 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(22px,3.5vw,36px)", fontWeight: 700, color: "#fff", marginBottom: "12px", lineHeight: 1.25 }}>
           ¿Qué tan involucrado deseas estar?
@@ -613,7 +614,7 @@ function Screen3({ onNext }: { onNext: (v: string) => void }) {
     <div style={{ position: "relative", minHeight: "100dvh", background: NAVY, display: "flex", alignItems: "center", justifyContent: "center", padding: "88px 24px 120px", overflow: "hidden" }}>
       <CinematicPhotoBg src={PHOTOS.realEstate} intensity={0.09} />
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "600px" }}>
-        <StepIndicator current={2} total={5} />
+        <StepIndicator current={4} total={5} />
         <h2 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(22px,3.5vw,36px)", fontWeight: 700, color: "#fff", marginBottom: "12px" }}>
           ¿Cuánto tiempo planeas mantener tu dinero invertido?
         </h2>
@@ -666,9 +667,9 @@ function Screen4Capital({ onNext }: { onNext: (id: string) => void }) {
     <div style={{ position: "relative", minHeight: "100dvh", background: NAVY, display: "flex", alignItems: "center", justifyContent: "center", padding: "88px 24px 120px", overflow: "hidden" }}>
       <CinematicPhotoBg src={PHOTOS.expansion} intensity={0.08} />
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "600px" }}>
-        <StepIndicator current={3} total={5} />
+        <StepIndicator current={5} total={5} />
         <h2 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(22px,3.5vw,36px)", fontWeight: 700, color: "#fff", marginBottom: "10px", lineHeight: 1.25 }}>
-          ¿Qué rango de inversión te sentirías cómodo evaluar hoy?
+          ¿Qué capital tienes actualmente disponible para invertir en Estados Unidos?
         </h2>
         <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "14px", color: "#6A8FAF", marginBottom: "36px", lineHeight: 1.7 }}>
           El capital disponible no define tu ruta por sí solo. Nos ayuda a evitar recomendar oportunidades que no hagan sentido para tu estrategia.
@@ -715,7 +716,7 @@ function Screen5Priorities({ onNext }: { onNext: (ids: string[]) => void }) {
     <div style={{ position: "relative", minHeight: "100dvh", background: NAVY, display: "flex", alignItems: "center", justifyContent: "center", padding: "88px 24px 120px", overflow: "hidden" }}>
       <CinematicPhotoBg src={PHOTOS.visa} intensity={0.08} />
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "600px" }}>
-        <StepIndicator current={4} total={5} />
+        <StepIndicator current={2} total={5} />
         <h2 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(22px,3.5vw,36px)", fontWeight: 700, color: "#fff", marginBottom: "10px" }}>
           ¿Qué pesa más en tu decisión?
         </h2>
@@ -876,7 +877,7 @@ function Screen7Preview({ perfil, rankedVehicles, objetivo, capital, onContinue 
           {[
             "Tu ficha de perfil GPS completa",
             "Análisis de compatibilidad por vehículo de inversión",
-            "Una llamada de diagnóstico estratégico personalizado",
+            "Evaluación del perfil antes de coordinar una llamada",
             "Seguimiento por WhatsApp y correo electrónico",
           ].map((item, i) => (
             <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "10px", marginBottom: "10px" }}>
@@ -957,7 +958,7 @@ function Screen8Contact({ onNext, partialSent, onPartialSent }: {
           <em style={{ color: GOLD_LIGHT, fontStyle: "italic" }}>¿A quién se la enviamos?</em>
         </h2>
         <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "14px", color: "#6A8FAF", marginBottom: "36px", lineHeight: 1.7 }}>
-          Recibirás tu perfil GPS y un asesor se contactará contigo por <strong style={{ color: "#8FA5C0" }}>WhatsApp y correo</strong> para agendar tu diagnóstico.
+          Recibirás tu perfil GPS y un asesor se contactará contigo por <strong style={{ color: "#8FA5C0" }}>WhatsApp y correo</strong> para revisar los próximos pasos.
         </p>
 
         {/* Nombre */}
@@ -1379,46 +1380,54 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
     };
   }
 
-  // Red de seguridad: envía la ficha básica una sola vez al montar, por si el usuario
-  // abandona antes de responder cualquier pregunta de criterio.
-  useEffect(() => {
-    if (!contactData) return;
-    postCrmLead({
-      name: contactData.nombre.trim(),
-      email: contactData.email.trim(),
-      phone: contactData.whatsapp,
-      sourceSlug: "web_ca_gps",
-      hito: "diagnostico_completo",
-      stage: "complete",
-      tags: crmTags,
-      quizSessionId: quizSessionIdRef.current,
-      gpsFicha: buildGpsFicha(),
-    }, ""); // honeypot vacío — ya validado en Screen8
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Solo en memoria. Guardar en orden, incluso si se responde otra
+  // pregunta mientras el CMS aún procesa la ficha anterior.
+  const version = JSON.stringify(buildGpsFicha());
+  const cola = useRef(Promise.resolve());
+  const enviado = useRef(false);
+  const [intento, setIntento] = useState(0);
+  const [acuse, setAcuse] = useState<{ version: string; estado: EnvioLead } | null>(null);
+  const estado = acuse?.version === version ? acuse.estado : "guardando";
+  const reintentar = () => { setAcuse(null); setIntento(n => n + 1); };
 
-  // Actualiza (upsert por email/teléfono) el mismo contacto con el criterio más reciente.
-  // Debounce de 1500ms para no disparar una petición por cada cambio rápido.
   useEffect(() => {
     if (!contactData) return;
-    const hayCriterio = patrimonioPct || posicionRiesgo || composicionCapital || estructuraArea.length > 0 || diagAnswer || notas.trim();
-    if (!hayCriterio) return;
-    const timer = setTimeout(() => {
-      postCrmLead({
-        name: contactData.nombre.trim(),
-        email: contactData.email.trim(),
-        phone: contactData.whatsapp,
-        sourceSlug: "web_ca_gps",
-        hito: "diagnostico_completo",
-        stage: "complete",
-        tags: crmTags,
-        quizSessionId: quizSessionIdRef.current,
-        gpsFicha: buildGpsFicha(),
-      }, "");
-    }, 1500);
-    return () => clearTimeout(timer);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contactData, patrimonioPct, posicionRiesgo, composicionCapital, estructuraArea, diagAnswer, notas]);
+    let vigente = true;
+    setAcuse(null);
+    const timer = window.setTimeout(() => {
+      cola.current = cola.current.then(async () => {
+        if (!vigente) return;
+        enviado.current = true;
+        const resultado = await enviarLead({
+          name: contactData.nombre.trim(),
+          email: contactData.email.trim(),
+          phone: contactData.whatsapp,
+          sourceSlug: "web_ca_gps",
+          hito: "diagnostico_completo",
+          stage: "complete",
+          tags: crmTags,
+          quizSessionId: quizSessionIdRef.current,
+          gpsFicha: JSON.parse(version),
+        }, "");
+        if (vigente) setAcuse({ version, estado: resultado });
+      });
+    }, enviado.current ? 1500 : 0);
+    return () => { vigente = false; window.clearTimeout(timer); };
+  }, [version, contactData, intento, desdeDiagnostico]);
+
+  const avisoGuardado = (
+    <div role="status" aria-live="polite" style={{ color: "#C8D6E8", fontSize: 14, lineHeight: 1.5, margin: "12px 0" }}>
+      {estado === "ok" ? "Ficha recibida por el equipo." :
+       estado === "guardando" ? "Guardando tu ficha…" :
+       estado === "pendiente" ? "Tu solicitud está en revisión. No necesitas volver a enviarla." :
+       "No pudimos confirmar el guardado. Mantén esta página abierta y vuelve a intentarlo."}
+      {(estado === "error" || estado === "ocupado") && (
+        <button type="button" onClick={reintentar} style={{ display: "block", padding: "10px 0", color: "#fff", textDecoration: "underline", cursor: "pointer" }}>
+          Reintentar guardado
+        </button>
+      )}
+    </div>
+  );
 
   function openConfirm() {
     setShowConfirm(true);
@@ -1430,96 +1439,9 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
   useEffect(() => { if (diagAnswer) setShowVehiculos(true); }, [diagAnswer]);
 
   function sendWhatsApp() {
-    const nombre = contactData?.nombre ?? "";
-    const firstName = nombre.trim().split(" ")[0];
-    const whatsapp = contactData?.whatsapp ?? "";
-    const email = contactData?.email ?? "";
-
-    const AREA_LABELS: Record<string, string> = {
-      "estructura-legal": "Estructura legal y fiscal",
-      "flujo-pasivo": "Flujo pasivo en dólares",
-      "bienes-raices": "Bienes raíces",
-      "expansion-empresa": "Expansión de empresa",
-      "visa-residencia": "Visa o residencia",
-    };
-
-    const lines: string[] = [];
-
-    // Saludo
-    lines.push(`Hola, soy *${firstName}* y acabo de completar el GPS Estratégico de *Comprando América*.`);
-    lines.push("");
-    lines.push("Quiero entender mi ruta y explorar cómo puedo avanzar hacia Estados Unidos.");
-    lines.push("");
-
-    // Perfil
-    lines.push("*📋 MI PERFIL GPS*");
-    lines.push(`*${perfil.nombre}*`);
-    lines.push("");
-    lines.push(`_${perfil.descripcion}_`);
-    lines.push("");
-
-    // Datos del perfil
-    lines.push("*Mis datos de perfil:*");
-    fichaData.forEach(f => lines.push(`  • *${f.label}:* ${f.value}`));
-    if (prioridadesLabels.length) {
-      lines.push(`  • *Prioridades:* ${prioridadesLabels.join(", ")}`);
-    }
-    lines.push("");
-
-    // Criterio (solo si respondió)
-    const hayCriterio = patrimonioPct || posicionRiesgo || composicionCapital || estructuraArea.length > 0;
-    if (hayCriterio) {
-      lines.push("*Mi criterio de inversión:*");
-      if (patrimonioPct) lines.push(`  • *Patrimonio a dolarizar:* ${patrimonioPct}`);
-      if (posicionRiesgo) lines.push(`  • *Posición de riesgo:* ${posicionRiesgo}`);
-      if (composicionCapital) lines.push(`  • *Capital disponible:* ${composicionCapital}`);
-      if (estructuraArea.length) {
-        lines.push(`  • *Áreas de interés:* ${estructuraArea.map(id => AREA_LABELS[id] ?? id).join(", ")}`);
-      }
-      lines.push("");
-    }
-
-    // Diagnóstico
-    if (diagAnswer) {
-      const diagLabel = DIAG_OPCIONES.find(o => o.id === diagAnswer)?.label ?? diagAnswer;
-      lines.push("*Lo que quiero resolver primero:*");
-      lines.push(`  "${diagLabel}"`);
-      lines.push("");
-    }
-
-    // Notas
-    if (notas.trim()) {
-      lines.push("*Contexto adicional:*");
-      lines.push(`  _${notas.trim()}_`);
-      lines.push("");
-    }
-
-    // Vehículos
-    lines.push("*Vehículos recomendados para mi perfil:*");
-    topVehicles.slice(0, 3).forEach((v, i) => {
-      const medal = i === 0 ? "1." : i === 1 ? "2." : "3.";
-      lines.push(`  ${medal} *${v.nombre}* — ${v.pct}% compatibilidad`);
-    });
-    lines.push("");
-
-    // Por qué encaja
-    lines.push("*Por qué esta ruta tiene sentido para mí:*");
-    lines.push(`_${perfil.porQueEncaja}_`);
-    lines.push("");
-
-    // Contacto
-    lines.push("─────────────────────");
-    lines.push("*Mis datos de contacto:*");
-    lines.push(`  • *Nombre:* ${nombre}`);
-    lines.push(`  • *WhatsApp:* ${whatsapp}`);
-    lines.push(`  • *Correo:* ${email}`);
-    lines.push("");
-    lines.push("Me gustaría agendar un diagnóstico estratégico personalizado.");
-
-    const msg = lines.join("\n");
-    const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
-    sendCtaClick({ cta: "gps-diagnostico-whatsapp", location: "/gps", destination: waUrl });
-    window.open(waUrl, "_blank");
+    if (estado !== "ok") return;
+    sendCtaClick({ cta: GPS_CTA, location: "/gps" });
+    window.open(getWhatsAppUrl(WHATSAPP_PHONE, GPS_AVISO), "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -1541,6 +1463,7 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
           <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "15px", color: "#8FA5C0", marginBottom: "24px" }}>
             Hemos terminado de analizar tu perfil estratégico{firstName ? `, ${firstName}` : ""}.
           </p>
+          {!showConfirm && avisoGuardado}
           {/* Razonamiento personalizado */}
           <div style={{ marginBottom: "24px" }}>
             <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", color: `${GOLD}80`, textTransform: "uppercase" as const }}>
@@ -1944,7 +1867,7 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                   <button onClick={openConfirm}
                     style={{ padding: "13px 18px", background: showConfirm ? `${GOLD}15` : "transparent", color: GOLD, fontFamily: "'Inter',sans-serif", fontSize: "13px", fontWeight: 600, border: `1px solid ${GOLD}`, borderRadius: "10px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
-                    <IconCalendar color={GOLD} /> Agendar diagnóstico
+                    <IconCalendar color={GOLD} /> Revisar mi ficha
                   </button>
                   <button onClick={onCompare}
                     style={{ padding: "13px 18px", background: "transparent", color: "#6A8FAF", fontFamily: "'Inter',sans-serif", fontSize: "13px", fontWeight: 600, border: `1px solid ${NAVY_BORDER}`, borderRadius: "10px", cursor: "pointer" }}>
@@ -1952,7 +1875,7 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
                   </button>
                 </div>
                 <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "11px", color: "#4A6580", textAlign: "center" as const, marginTop: "10px" }}>
-                  Las llamadas estratégicas se asignan conforme a disponibilidad del equipo.
+                  El equipo revisa tu perfil antes de coordinar una llamada.
                 </p>
               </div>
             </div>
@@ -2092,13 +2015,14 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
                   </div>
                   {/* WhatsApp CTA */}
                   <div style={{ padding: "20px 24px 28px" }}>
-                    <button onClick={sendWhatsApp}
-                      style={{ width: "100%", padding: "15px", background: `linear-gradient(90deg,${GOLD},${GOLD_LIGHT})`, color: "#fff", fontFamily: "'Inter',sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" as const, border: "none", borderRadius: "12px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
+                    {avisoGuardado}
+                    <button type="button" disabled={estado !== "ok"} onClick={sendWhatsApp}
+                      style={{ width: "100%", padding: "15px", background: `linear-gradient(90deg,${GOLD},${GOLD_LIGHT})`, color: "#fff", fontFamily: "'Inter',sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" as const, border: "none", borderRadius: "12px", opacity: estado === "ok" ? 1 : 0.55, cursor: estado === "ok" ? "pointer" : "not-allowed", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                      Enviar ficha y agendar por WhatsApp
+                      Solicitar mi diagnóstico por WhatsApp
                     </button>
-                    <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "11px", color: "#4A6580", textAlign: "center" as const, marginTop: "10px" }}>
-                      Tu ficha completa se enviará directamente a nuestro equipo estratégico.
+                    <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "11px", color: "#B9CBDE", textAlign: "center" as const, marginTop: "10px" }}>
+                      WhatsApp se abrirá con un aviso de finalización. Tus respuestas no se incluirán en el mensaje. Podrás revisarlo antes de enviarlo.
                     </p>
                   </div>
                 </div>

@@ -29,6 +29,7 @@ import { blogPosts, ctaClicks, diagnosticResponses, leads, newsArticles, newsFee
 import { ENV } from "../_core/env";
 import { regenerateImageNow, rewriteArticleNow, runStageNow, triggerPipelineNow } from "../cron/scheduler";
 import { getDb } from "../db";
+import { limitarClicGps } from "../_core/gpsAnalytics";
 import { seedFeeds } from "../ingest/seed-feeds";
 import { schedulePost, type Brand, type Network } from "../social/metricool";
 
@@ -978,7 +979,7 @@ adminRouter.get("/analytics/cta-clicks", async (req, res) => {
       .orderBy(desc(ctaClicks.createdAt))
       .limit(limit);
 
-    res.json({ count: rows.length, items: rows });
+    res.json({ count: rows.length, items: rows.map(limitarClicGps) });
   } catch (err: any) {
     console.error("[admin] analytics/cta-clicks error:", err?.message);
     res.status(500).json({ error: err?.message || "Internal error" });

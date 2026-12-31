@@ -10,6 +10,7 @@
  * gating auth. The tables are write-only from the internet; reads go
  * through /api/admin/analytics (token-gated).
  */
+import { limitarClicGps } from "../_core/gpsAnalytics";
 import { Router } from "express";
 import { ctaClicks } from "../../drizzle/schema";
 import { getDb } from "../db";
@@ -46,7 +47,7 @@ trackRouter.post("/api/track/cta", async (req, res) => {
     const db = await getDb();
     if (!db) return res.status(200).json({ ok: false, reason: "db unavailable" });
 
-    await db.insert(ctaClicks).values({
+    await db.insert(ctaClicks).values(limitarClicGps({
       cta,
       location: MAX_STR(b.location, 128),
       destination: MAX_STR(b.destination, 1000),
@@ -55,7 +56,7 @@ trackRouter.post("/api/track/cta", async (req, res) => {
       userAgent: MAX_STR(req.get("user-agent"), 500),
       utmSource: MAX_STR(b.utmSource, 100),
       utmCampaign: MAX_STR(b.utmCampaign, 100),
-    });
+    }));
     res.json({ ok: true });
   } catch (err: any) {
     console.error("[track/cta] error:", err?.message);
@@ -81,7 +82,7 @@ trackRouter.get("/api/track/redirect", async (req, res) => {
     try {
       const db = await getDb();
       if (!db) return;
-      await db.insert(ctaClicks).values({
+      await db.insert(ctaClicks).values(limitarClicGps({
         cta,
         location,
         destination: url,
@@ -90,7 +91,7 @@ trackRouter.get("/api/track/redirect", async (req, res) => {
         userAgent: MAX_STR(req.get("user-agent"), 500),
         utmSource: MAX_STR(req.query.utmSource, 100),
         utmCampaign: MAX_STR(req.query.utmCampaign, 100),
-      });
+      }));
     } catch (err: any) {
       console.error("[track/redirect] insert error:", err?.message);
     }

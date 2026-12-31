@@ -18,6 +18,8 @@
  *   so we still have them after client-side navigation.
  */
 
+import { GPS_CTA } from "@shared/gps";
+
 const SESSION_KEY = "ca_sid";
 const UTM_KEY = "ca_utm";
 
@@ -97,11 +99,13 @@ export function sendCtaClick(payload: {
 }): void {
   if (typeof window === "undefined") return;
   try {
-    const body = JSON.stringify({
-      ...payload,
-      sessionId: getOrCreateSessionId(),
-      ...readUtmParams(),
-    });
+    const body = JSON.stringify(payload.cta === GPS_CTA
+      ? { cta: GPS_CTA, location: "/gps" }
+      : {
+          ...payload,
+          sessionId: getOrCreateSessionId(),
+          ...readUtmParams(),
+        });
     if (navigator.sendBeacon) {
       const blob = new Blob([body], { type: "application/json" });
       navigator.sendBeacon("/api/track/cta", blob);

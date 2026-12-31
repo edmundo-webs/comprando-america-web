@@ -1,3 +1,4 @@
+import { GPS_ORIGEN } from "@shared/gps";
 import { toast } from "sonner";
 
 /*
@@ -89,7 +90,7 @@ export interface CrmLeadPayload {
 }
 
 /** Cómo terminó un envío: recibido, CMS ocupado (intentar en unos segundos) o error. */
-export type EnvioLead = "ok" | "ocupado" | "error";
+export type EnvioLead = "ok" | "ocupado" | "error" | "pendiente";
 
 /** Mismo texto que el CMS y que el servidor del sitio. */
 export const MENSAJE_OCUPADO = "Estamos recibiendo muchos registros, intenta en unos segundos.";
@@ -117,13 +118,19 @@ export async function enviarLead(payload: CrmLeadPayload, honeypot: string): Pro
       }),
     });
     if (res.status === 503) return "ocupado";
+    if (payload.sourceSlug === GPS_ORIGEN && payload.stage === "complete") {
+      if (res.status === 202) return "pendiente";
+      if (res.status !== 200) return "error";
+      const ack = await res.json();
+      return ack?.ok === true && ack.entregado === true ? "ok" : "error";
+    }
     if (!res.ok) {
-      console.warn("[leads] envío rechazado:", res.status, await res.text().catch(() => ""));
+      if (payload.sourceSlug !== GPS_ORIGEN) console.warn("[leads] envío rechazado:", res.status, await res.text().catch(() => ""));
       return "error";
     }
     return "ok";
   } catch (err) {
-    console.warn("[leads] envío fallido:", err);
+    if (payload.sourceSlug !== GPS_ORIGEN) console.warn("[leads] envío fallido:", err);
     return "error";
   }
 }
