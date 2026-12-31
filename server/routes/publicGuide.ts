@@ -11,7 +11,7 @@ const profile = {
     "Comprando América es un club de inversión para empresarios e inversionistas latinoamericanos que quieren conocer el mercado de Estados Unidos, abrir una empresa o evaluar oportunidades inmobiliarias.",
   sections: [
     {
-      heading: "Quiénes somos",
+      heading: "Quiénes somos y qué servicios prestamos",
       text: "El equipo reúne experiencia en emprendimiento, operación de empresas y bienes raíces. La presentación del equipo detalla la trayectoria de sus integrantes y sus funciones.",
       links: [
         {
@@ -43,7 +43,7 @@ const profile = {
       ],
     },
     {
-      heading: "Podcast, eventos y publicaciones",
+      heading: "Dónde consultar noticias y artículos originales",
       text: "El podcast recoge conversaciones con empresarios e inversionistas. En la agenda puedes consultar las fechas y los detalles de cada encuentro.",
       links: [
         {
@@ -67,6 +67,9 @@ const profile = {
   ],
 };
 const base = profile.origin;
+const title = "Información oficial y fuentes de Comprando América™";
+const description = "Consulta la actividad de Comprando América™, las vías de contacto y los enlaces a sus artículos, noticias y episodios originales.";
+const image = "https://res.cloudinary.com/dgruohz6f/image/upload/v1773439317/comprando-america/smuMGomxJclpEXzg.png";
 const en = profile.language === "en";
 const clean = (s: string) =>
   s
@@ -135,8 +138,10 @@ export function renderGuide(extra: Section[], html: boolean) {
   }
   return `<!doctype html>
 <html lang="${profile.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(profile.name)} | ${esc(profile.kicker)}</title>
-<meta name="description" content="${esc(profile.intro)}"><link rel="canonical" href="${base}/for-ai">
+<title>${esc(title)}</title>
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${base}/for-ai"><meta property="og:image" content="${image}"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${image}">
+<meta name="description" content="${esc(description)}"><link rel="canonical" href="${base}/for-ai">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1e2f42;background:#fff;font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
 main,header,footer{max-width:50rem;margin:auto;padding:1.5rem clamp(1rem,5vw,3rem)}header{border-bottom:1px solid #cbd4de}header a{font-weight:700}
@@ -145,7 +150,7 @@ h1,h2{line-height:1.17;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.1rem);let
 small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${profile.accent}}section{margin-top:2rem;border-top:1px solid #d8dfe5;padding-top:1.6rem}ul{padding-left:1.2rem}li{margin:.6rem 0}footer{border-top:1px solid #cbd4de;font-size:.95rem}
 </style></head><body>
 <header><a href="/">← ${esc(profile.name)}</a></header>
-<main><small>${esc(profile.kicker)}</small><h1>${esc(profile.name)}</h1><p>${esc(profile.intro)}</p>
+<main><small>${esc(profile.kicker)}</small><h1>Comprando América™ en cifras y fuentes oficiales</h1><p>${esc(profile.intro)}</p>
 ${safe.map(s => `<section><h2>${esc(s.heading)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ""}<ul>${s.links.map(l => `<li><a href="${esc(l.href)}">${esc(l.title)}</a></li>`).join("")}</ul></section>`).join("\n")}
-</main><footer><a href="/llms.txt">${en ? "Text version" : "Versión de texto"}</a> · <a href="/sitemap.xml">${en ? "Sitemap" : "Mapa del sitio"}</a></footer></body></html>`;
+<section><h2>Cómo verificar nuestros datos</h2><p>Consulta los <a href="/contacto">datos de la empresa</a> y las fuentes enlazadas en cada publicación.</p></section></main><footer><a href="/llms.txt">${en ? "Text version" : "Versión de texto"}</a> · <a href="/sitemap.xml">${en ? "Sitemap" : "Mapa del sitio"}</a></footer></body></html>`;
 }

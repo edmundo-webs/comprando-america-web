@@ -122,10 +122,7 @@ export default function Formacion() {
               <span className="inline-block text-primary text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                 Educación Estratégica
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1] mb-6">
-                Aprende Cómo Invertir en{" "}
-                <span className="gradient-text-primary">Estados Unidos</span> con Expertos
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1] mb-6">Formación para invertir en <span className="gradient-text-primary">Estados Unidos</span></h1>
               <p className="text-lg md:text-xl text-white/60 leading-relaxed mb-8 max-w-2xl">
                 Como miembro de Comprando América, accedes a una formación estratégica diseñada exclusivamente para latinos que quieren invertir, expandirse o establecerse en Estados Unidos con respaldo y visión empresarial.
               </p>
@@ -161,7 +158,7 @@ export default function Formacion() {
         <div className="container">
           <SectionHeading
             tag="Contenido Grabado"
-            title="Temario del Programa Educativo"
+            title="Qué aprenderás en el programa"
             subtitle="Cuatro módulos estratégicos que cubren todo lo que necesitas saber para invertir exitosamente en Estados Unidos."
           />
           <div className="grid md:grid-cols-2 gap-8">
@@ -183,7 +180,7 @@ export default function Formacion() {
         <div className="container">
           <SectionHeading
             tag="Ventajas"
-            title="¿Qué Obtienes con Esta Formación?"
+            title="Qué materiales incluye"
             subtitle="Acceso a contenido exclusivo diseñado para acelerar tu aprendizaje y decisiones de inversión."
           />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -229,13 +226,11 @@ export default function Formacion() {
         <div className="container">
           <FadeIn>
             <div className="bg-gradient-to-r from-primary/10 to-emerald/10 border border-blue-500/20 rounded-2xl p-12 md:p-16 text-center">
-              <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">
-                ¿Listo para Comenzar tu Formación?
-              </h2>
+              <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">Cómo acceder a la formación</h2>
               <p className="text-white/60 text-lg mb-8 max-w-2xl mx-auto">
                 Completa el formulario y accede a toda la información sobre nuestro programa educativo. Nuestro equipo se pondrá en contacto contigo para guiarte en el siguiente paso.
               </p>
-              <a href="https://comprandoamerica.com/formacion/" target="_blank" rel="noopener noreferrer">
+              <a href="https://comprandoamerica.com/formacion" target="_blank" rel="noopener noreferrer">
                 <Button className="bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-6 text-base gap-2">
                   Conoce el Programa Completo <ArrowRight className="w-4 h-4" />
                 </Button>

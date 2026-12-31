@@ -97,10 +97,7 @@ export default function RutaInmobiliaria() {
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                 Sala Privada · Presencial · Cupo Limitado
               </p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">
-                Accede a oportunidades reales de inversión en{" "}
-                <span className="gradient-text-primary">Estados Unidos</span> en una sala privada de empresarios
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">Ruta Inmobiliaria en <span className="gradient-text-primary">Estados Unidos</span> para inversionistas</h1>
               <p className="text-slate-400 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
                 Participa en la Ruta Inmobiliaria y conoce cómo empresarios están invirtiendo con estructura, estrategia y acompañamiento.
               </p>
@@ -173,7 +170,7 @@ export default function RutaInmobiliaria() {
       <section className="bg-white py-20 md:py-28">
         <div className="container">
           <FadeIn>
-            <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-12 text-center">Lo que sucede dentro de la sala</h2>
+            <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-12 text-center">Qué proyectos se presentan en la sesión</h2>
           </FadeIn>
           <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {[
@@ -253,7 +250,7 @@ export default function RutaInmobiliaria() {
         <div className="container">
           <FadeIn>
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl text-white mb-6">Un espacio pensado para quienes ya están en etapa de decisión</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-6">Quién puede asistir</h2>
               <p className="text-slate-400 text-lg leading-relaxed mb-10">
                 La Ruta Inmobiliaria está diseñada para un grupo reducido de personas que buscan claridad, contexto y acceso a oportunidades reales.
               </p>
@@ -342,7 +339,7 @@ export default function RutaInmobiliaria() {
         <div className="container">
           <FadeIn>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl text-white mb-4">¿Quieres asistir a la Ruta Inmobiliaria?</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-4">Cómo solicitar una invitación</h2>
               <p className="text-slate-400 mb-2">El primer paso es evaluar tu perfil.</p>
               <p className="text-slate-500 text-sm mb-10">Los espacios son limitados y se asignan a perfiles que cumplen con el criterio de inversión.</p>
 

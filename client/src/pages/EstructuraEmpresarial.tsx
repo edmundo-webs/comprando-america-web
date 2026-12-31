@@ -201,10 +201,7 @@ export default function EstructuraEmpresarial() {
               {/* El hero abre con la pregunta, no con la oferta: quien llega aquí todavía
                   está decidiendo. El precio y lo que incluye el servicio viven más abajo,
                   en las secciones que corresponden. */}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl text-white leading-[1.15] mb-6 font-bold">
-                Hay una pregunta que casi nadie se hace antes de abrir una empresa en Estados Unidos:{" "}
-                <span className="text-primary">¿realmente necesitas una?</span>
-              </h1>
+              <h1 className="text-3xl md:text-4xl lg:text-5xl text-white leading-[1.15] mb-6 font-bold">Cómo abrir una LLC en <span className="text-primary">Texas o Florida</span></h1>
               <div className="space-y-4 mb-8 max-w-2xl">
                 <p className="text-slate-300 text-lg md:text-xl leading-relaxed">
                   Miles de empresarios comienzan buscando una LLC. Muy pocos comienzan preguntándose si
@@ -245,7 +242,7 @@ export default function EstructuraEmpresarial() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-3 font-mono">Qué incluye</p>
-              <h2 className="text-3xl md:text-4xl text-white font-bold">Tu LLC, lista para comenzar correctamente</h2>
+              <h2 className="text-3xl md:text-4xl text-white font-bold">Qué incluye el servicio de apertura</h2>
             </div>
           </FadeIn>
 
@@ -355,7 +352,7 @@ export default function EstructuraEmpresarial() {
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-10">
                 <p className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-3 font-mono">Antes de contratar</p>
-                <h2 className="text-2xl md:text-3xl font-bold text-[#0B1F3A]">Una LLC puede ser suficiente. A veces no lo es.</h2>
+                <h2 className="text-2xl md:text-3xl font-bold text-[#0B1F3A]">Cuándo tiene sentido crear una LLC</h2>
                 <p className="text-[#6B7280] mt-3 text-sm max-w-xl mx-auto">
                   Conviene revisar tu estructura antes de contratar cuando alguna de estas señales aplica a tu caso:
                 </p>

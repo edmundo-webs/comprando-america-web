@@ -1,3 +1,4 @@
+import { pageCopy } from "@shared/page-copy";
 import { trpc } from "@/lib/trpc";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -27,7 +28,7 @@ export default function BlogPost() {
     const img = post.featuredImage?.startsWith("http")
       ? post.featuredImage
       : "https://res.cloudinary.com/dgruohz6f/image/upload/v1773439317/comprando-america/smuMGomxJclpEXzg.png";
-    const desc = (post.excerpt || post.metaDescription || "").slice(0, 200) ||
+    const desc = (pageCopy(`/blog/${post.slug}`)?.description || post.excerpt || post.metaDescription || "").slice(0, 200) ||
       "Blog de Comprando América — análisis profundo de visa E-2, LLC, bienes raíces e inversión en EE.UU.";
     return (
       <SEOHead
@@ -174,7 +175,7 @@ export default function BlogPost() {
         <section className="container pb-24 md:pb-32">
           <div className="max-w-3xl mx-auto">
             <article
-              className="blog-content prose prose-invert prose-lg max-w-none"
+              className="blog-content prose prose-invert prose-lg max-w-none [overflow-wrap:anywhere]"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
 
@@ -189,7 +190,7 @@ export default function BlogPost() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <a href="/#membresia">
-                    <Button className="bg-primary hover:bg-primary-blue-dark text-white font-semibold px-8 py-5 gap-2">
+                    <Button className="bg-primary hover:bg-primary-blue-dark text-white font-semibold px-4 sm:px-8 py-5 gap-2 h-auto whitespace-normal max-w-full">
                       Conoce el Grupo Empresarial de Edmundo
                     </Button>
                   </a>

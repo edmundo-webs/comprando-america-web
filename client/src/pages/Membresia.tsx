@@ -222,10 +222,7 @@ export default function Membresia() {
               <span className="inline-block text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                 Grupo Empresarial de Edmundo
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6">
-                Club Privado de Inversionistas en{" "}
-                <span className="gradient-text-primary">Estados Unidos</span>
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6">Membresía de <span className="gradient-text-primary">Comprando América™</span> para inversionistas</h1>
               <p className="text-lg md:text-xl text-slate-300 leading-relaxed mb-10 max-w-2xl">
                 Comunidad exclusiva para inversionistas con capacidad real que
                 buscan oportunidades filtradas con acompañamiento estratégico
@@ -292,9 +289,7 @@ export default function Membresia() {
               <p className="text-primary text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">
                 Nuestro Enfoque
               </p>
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">
-                Enfoque integral en Estados Unidos
-              </h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">Qué incluye la membresía</h2>
             </div>
           </FadeIn>
 
@@ -438,7 +433,7 @@ export default function Membresia() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-primary text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Planes</p>
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">Elige tu Plan</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">Cómo comparar los planes de acceso</h2>
             </div>
           </FadeIn>
 
@@ -655,7 +650,7 @@ export default function Membresia() {
         <div className="container">
           <FadeIn>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl text-white mb-4">¿Estás listo?</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-4">Cómo solicitar una evaluación</h2>
               <p className="text-slate-400 leading-relaxed mb-4">
                 Si entiendes que invertir en Estados Unidos requiere estructura, el siguiente paso es validar tu encaje.
               </p>

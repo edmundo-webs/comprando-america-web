@@ -1,0 +1,523 @@
+{
+  "/news/census-hud-inicios-vivienda-junio-2026-suben-19-inversionistas-latam": {
+    "sha256": "6f76d0b6c21788f20258cbbaf9478dd5d4d74c6f5ed987c70bfd0c1202060d2c",
+    "headline": "Inicios de vivienda en EE. UU. en junio de 2026",
+    "renameH2": {
+      "1": "Qué impulsó la construcción multifamiliar",
+      "2": "Por qué bajaron los permisos",
+      "4": "Qué revisar antes de desarrollar"
+    },
+    "additionalParagraph": {
+      "before": 4,
+      "text": "Un aumento de los inicios de obra en un mes puede coincidir con una caída de los permisos. Para distinguir un cambio de tendencia de una variación puntual, conviene contrastar varios meses de ambas series y revisar cuántas unidades absorbe el mercado local."
+    }
+  },
+  "/news/nar-ventas-vivienda-existente-mayo-2026-inventario-inversionistas-latam": {
+    "sha256": "e2fa2549e5f07a1633baa074902004db45afc2ad33b777f252e967ca36f44c2d",
+    "headline": "Ventas de vivienda usada en EE. UU. en mayo de 2026",
+    "renameH2": {
+      "0": "Qué cambió en las ventas de mayo",
+      "1": "Cómo interpretar el inventario y la mediana de precios",
+      "4": "Qué comparar antes de ofertar"
+    },
+    "additionalParagraph": {
+      "before": 10,
+      "text": "La mediana nacional no indica cuánto ofrecer por una vivienda concreta. Compara ventas cerradas de propiedades similares y revisa seguros e impuestos locales. Si el inventario tarda en venderse, pregunta también por reparaciones y créditos para gastos de cierre."
+    }
+  },
+  "/news/census-hud-ventas-casas-nuevas-mayo-2026-oferta-inversionistas-latam": {
+    "sha256": "2a9c8a51661237e24e824f7578d3cd9711bb49daf342d5eaef062e273f93116f",
+    "headline": "Ventas de vivienda nueva en EE. UU. en mayo de 2026",
+    "renameH2": {
+      "0": "Qué pasó con las ventas de casas nuevas",
+      "1": "Cómo interpretar los meses de inventario",
+      "4": "Qué comparar en el mercado local"
+    },
+    "additionalParagraph": {
+      "before": 10,
+      "text": "Los 10.3 meses de inventario son una referencia nacional. En el vecindario que estás analizando, pregunta cuántas unidades similares se entregarán en los próximos seis a doce meses y si competirán por los mismos compradores o inquilinos."
+    }
+  },
+  "/news/inicios-vivienda-eeuu-mayo-2026-caen-154-inversionistas-latam": {
+    "sha256": "5fbda07c0e269bc5f98c86dd49dfdc4e876579cadd56e04e6a7a2c450728cf5c",
+    "headline": "Inicios de vivienda en EE. UU. en mayo de 2026",
+    "renameH2": {
+      "0": "Cómo cambiaron las obras iniciadas",
+      "2": "Qué anticipan los permisos"
+    },
+    "additionalParagraph": {
+      "before": 8,
+      "text": "Las terminaciones muestran la oferta que llegó al mercado en mayo, aunque las obras hubieran empezado meses antes. El informe situó las terminaciones en 1,313,000 unidades a tasa anualizada, un 8.1% menos que en abril. Conviene separar esta oferta de los permisos, que reflejan proyectos que podrían iniciarse después."
+    },
+    "insertBefore": {
+      "8": "Cuánta oferta llegó al mercado"
+    }
+  },
+  "/news/credito-consumo-eeuu-g19-abril-2026-inversionistas-latam": {
+    "sha256": "faa2eadaeb03dd7e2ec9ccf588f0b5dd80ccc21d881ecb9a98d3a06e44199df3",
+    "headline": "Crédito al consumo en EE. UU. en abril de 2026",
+    "renameH2": {
+      "0": "Qué registró la Fed en abril",
+      "3": "Cómo leer el crédito de tarjetas",
+      "4": "Qué revisar al comprar un negocio"
+    },
+    "additionalParagraph": {
+      "before": 10,
+      "text": "Si la empresa cobra principalmente con tarjeta, separa comisiones, devoluciones y disputas de las ventas brutas. Compara también cuándo se cobra al cliente con las fechas de pago de nómina e inventario. Esa diferencia revela cuánto capital de trabajo necesita la operación."
+    }
+  },
+  "/news/ppi-mayo-2026-eeuu-precios-productor-margenes-latam": {
+    "sha256": "5edc876d520edb2ae17f90bf534c25bf0eab33dc29c87434e0e3be6ca131f4e2",
+    "innerTitle": "remove"
+  },
+  "/news/precios-vivienda-eeuu-suben-17-anual-inversionistas-latam-2026": {
+    "sha256": "6dc773d4b0292878b691e79ec36af9ddad8d7440bc8f12493b06c8988bfd0310",
+    "innerTitle": "remove"
+  },
+  "/news/inflacion-eeuu-mayo-2026-inversionistas-latam": {
+    "sha256": "83eca546046c68a03f7e72ec127fed1ff677c3fb59a94fcdca85fdea25f89792",
+    "innerTitle": "remove"
+  },
+  "/news/influencers-visa-turista-mundial-cbp-contenido-pagado-e2": {
+    "sha256": "abffe02ae34242d9e2896ca2fcb5fe2adec6d9b790edb7c90ccf1094d0e9791a",
+    "innerTitle": "remove"
+  },
+  "/news/uscis-ajuste-estatus-casos-extraordinarios-empresarios-latam-2026": {
+    "sha256": "8f777b8c46e4274cf512953474a830c46f0caa9c246590ab542294c1cefe01d1",
+    "innerTitle": "remove"
+  },
+  "/news/uscis-oficina-asilo-san-antonio-solicitantes-empresarios-latam-2026": {
+    "sha256": "98c1e08fbad5bc329a9baf2909b7fea5d96ae0977d7d9d4ac532d84c5f5c24b4",
+    "innerTitle": "remove"
+  },
+  "/news/boletin-visas-junio-2026-eb5-inversionistas-fechas-china-india": {
+    "sha256": "69a3a644da89392175785a1776ac7c89d2e5ad71328cadd6292eb343080471ac",
+    "innerTitle": "remove"
+  },
+  "/news/construccion-eeuu-sube-abril-inversionistas-latam-2026": {
+    "sha256": "8e17d4c4e16636ba7cde5a2c5d43e48938fb1d9fd32550f142a9b96851956c0c",
+    "innerTitle": "remove"
+  },
+  "/news/manufactura-eeuu-acelera-pmi-mayo-inversionistas-latam-noticias": {
+    "sha256": "b17b9780e902dc5697a53a3ff66bc7aded14c36052b8ea54efaafea56139c18c",
+    "innerTitle": "remove"
+  },
+  "/news/nuevo-regimen-inflacion-eeuu-deficit-fiscal-riesgo-inversionistas-latam-421838": {
+    "sha256": "760e9c6104e94ba832ae46ebd2eed646aa6eb21b05d6482b6fb7e1ce5949645e",
+    "innerTitle": "remove"
+  },
+  "/news/berkshire-record-operativo-importa-mas-portafolio-bursatil-421804": {
+    "sha256": "79a2b4393939d358be4d97633188c1c57bfe22a8e0e7769736b9a302761c21e3",
+    "innerTitle": "remove"
+  },
+  "/news/fed-sube-tasas-lecciones-proteger-inversiones-eeuu-421800": {
+    "sha256": "b7ff472159a91ad7c6e631d25df20289d86b20a852e443af510e3b6fd4922975",
+    "innerTitle": "remove"
+  },
+  "/news/berkshire-hathaway-taylor-morrison-mercado-vivienda-eeuu-421759": {
+    "sha256": "b738c46476ca4de895b656060415c7a48d84c47cd1b45c97065bd23e6d2963f8",
+    "innerTitle": "remove"
+  },
+  "/news/gasolina-cara-seguro-social-inflacion-energetica-decisiones-patrimoniales-421687": {
+    "sha256": "bb42fa1e4743d5325fd9fb41e62955e28f304e598aa10b8b259bee1ea1389751",
+    "innerTitle": "remove"
+  },
+  "/news/gobierno-inversionista-activo-portafolio-ventaja-local-421626": {
+    "sha256": "e8e474e2d48e95f530b15630db3b297cd54097ab976134db41daa0e43d3d9c2e",
+    "innerTitle": "remove"
+  },
+  "/news/teva-farmaceuticas-deuda-litigios-transformacion-empresarial-421785": {
+    "sha256": "15339092fa9e83aa7693bc23e3bfc272932c51c58e6f3fc455ca9ea522c20caa",
+    "innerTitle": "remove"
+  },
+  "/news/carne-alza-huevos-baja-inflacion-consumidor-eeuu-421817": {
+    "sha256": "e19432258ece38808bc51c638d3c9c3209f9f23018e1f4b7c2f7e4627e3d7e3e",
+    "innerTitle": "remove"
+  },
+  "/news/nuevo-liderazgo-fed-costo-dinero-riesgo-inversionistas-latam-421786": {
+    "sha256": "3099eac1cbce668a91ff1114b9edbbd9667979ef66906faef59670f98cda6b4f",
+    "innerTitle": "remove"
+  },
+  "/news/robots-humanoides-manufactura-nvidia-costos-laborales-421761": {
+    "sha256": "3c68b3eefced0d706532be81e080885d211fee5e3a8f6c5ca2ee2943112aeb4a",
+    "innerTitle": "remove"
+  },
+  "/news/nvidia-pcs-chips-arm-negocios-inversion-eeuu-421760": {
+    "sha256": "d3dfccf90f65890493e9013c0b5809df1e14915e0ba4068458b39ee88518014c",
+    "innerTitle": "remove"
+  },
+  "/news/petroleo-sube-tension-medio-oriente-inversionista-latinoamericano-421764": {
+    "sha256": "5514f9cf657ec1d9df08299bd61c483b653b8ccfcf48b197c24a447eb675f838",
+    "innerTitle": "remove"
+  },
+  "/news/visa-e2-e1-inversionistas-empresarios-latinoamericanos-394730": {
+    "sha256": "147320e02849da88330e6285ea51513bc81de34d9faa18e76ed39f499a2b0085",
+    "innerTitle": "remove",
+    "insertBefore": {
+      "0": "Qué distingue un proyecto de inversión de uno de comercio",
+      "2": "Qué preguntas revisar con un especialista"
+    }
+  },
+  "/news/florida-sesion-especial-reforma-impuestos-propiedad-421024": {
+    "sha256": "3394ea8c35ccdc32a4637c14e96172f02ec2bd118bbfb79c5641a4724791b22a",
+    "renameH2": {
+      "0": "Qué propuestas examinó Florida en la sesión especial"
+    }
+  },
+  "/news/regla-firmas-invalidas-uscis-sin-reembolso-2026-364069": {
+    "sha256": "698d124137976462576acf299354bad2ec73c9dce03826fa0fd1f12670b85be2",
+    "renameH2": {
+      "0": "Qué anunció USCIS sobre las firmas y las fechas de aplicación"
+    }
+  },
+  "/news/uscis-propone-cambios-formulario-ar-11-cambio-direccion-362859": {
+    "sha256": "f9ec396226b64b169707c1cc62fff5d127addb7aa9556a625fbf05fd02317375",
+    "renameH2": {
+      "0": "Qué cambios se propusieron para el aviso de domicilio"
+    }
+  },
+  "/news/renovacion-visa-e2-sin-salir-de-eeuu-362569": {
+    "sha256": "f53c1d762dfb14ff138b88fb87b7438e6fc6784972d66e567b30cfbe93fc1377",
+    "renameH2": {
+      "0": "Qué se había confirmado y qué seguía pendiente al publicarse"
+    }
+  },
+  "/news/mexico-crecimiento-debil-inflacion-sobre-objetivo-y-presion-crediticia-elevan-la-urgencia-de-di": {
+    "sha256": "1ddd5232aa1b79d531108599a36e5d5271a647fd614e07aed59c09911c1e0004",
+    "innerTitle": "subheading"
+  },
+  "/news/tasas-hipotecarias-cerca-de-6-5-comprar-vivienda-en-ee-uu-exige-numeros-no-intuicion": {
+    "sha256": "07a127b29c346407003bfbc531eb379bc77ff52d50b18f9b089c906c96814594",
+    "innerTitle": "subheading"
+  },
+  "/news/ice-mortgage-monitor-precios-de-vivienda-subieron-0-32-en-abril-y-el-mercado-no-esta-detenido": {
+    "sha256": "1bd7a0603e4d6d71fae056a255b39c20d3200a6bf61b3a44d5fb55674e8c4b47",
+    "innerTitle": "subheading"
+  },
+  "/news/eb-5-bajo-presion-posible-retroceso-en-categorias-no-reservadas-y-que-debe-hacer-el-inversionis": {
+    "sha256": "c130bc408f5ae6a15f79f26e0a63db4ceb276af964fb5ba9d4186753d564db6b",
+    "innerTitle": "subheading"
+  },
+  "/news/usd-mxn-cerca-de-17-3-una-ventana-para-dolarizar-patrimonio-no-una-excusa-para-improvisar": {
+    "sha256": "6fe5f996313c5fa27b2681a05e72642eefd66562f44bfb34c7f52a1e896e1483",
+    "innerTitle": "subheading"
+  },
+  "/news/tasas-hipotecarias-nivel-mas-alto-nueve-meses-420316": {
+    "sha256": "dc597682b110acf78c744663d042ff21915c14aa120a1d5fbff2578465e86dfd",
+    "renameH2": {
+      "0": "Cómo cambió el costo de la hipoteca frente a la semana anterior"
+    }
+  },
+  "/news/fed-incertidumbre-tasas-hipotecarias-compras-391409": {
+    "sha256": "c2dbd022d08f61d4ac868992d7d686a712aa9920bb4cf4fa527cbfd52748c6b4",
+    "renameH2": {
+      "0": "Qué señales de la Fed seguían los compradores de vivienda"
+    }
+  },
+  "/news/hipotecas-30-anos-suben-6-51-maximo-nueve-meses-391408": {
+    "sha256": "8373cf5ce47df9fcc70c031e82315dc6a22a385195466d2fc1bf2d7e971e41eb",
+    "renameH2": {
+      "0": "Qué registró la encuesta hipotecaria de la semana del 21 de mayo"
+    }
+  },
+  "/news/fannie-mae-proyecta-tasas-hipotecarias-6-3-por-ciento-2026-390812": {
+    "sha256": "8e72bd8364bf64c711c60fc67393c00e86aca79b4288f3b318eb8b3c5106e4c6",
+    "renameH2": {
+      "0": "Qué supuestos sustentaban la proyección de Fannie Mae"
+    }
+  },
+  "/news/ventas-condos-florida-suben-7-por-ciento-estabilizacion-mercado-390134": {
+    "sha256": "faec2cbd9e37f5e6bd50aac6ccd9234ac9a56a82692fa2d4971b879819a5486f",
+    "renameH2": {
+      "0": "Qué muestran las ventas de condominios en Florida"
+    }
+  },
+  "/news/fannie-mae-freddie-mac-cambian-reglas-financiamiento-condos-2026-361743": {
+    "sha256": "2ce91254ad3ded31e57c1b187638b9198f50b60d64c7791a0feeedd8e0db6eb7",
+    "renameH2": {
+      "0": "Qué condiciones de financiamiento debía revisar el comprador"
+    }
+  },
+  "/news/ventas-pendientes-florida-suben-8-por-ciento-365494": {
+    "sha256": "5985a0aad6f4139e7d18dbd21f9d8cf59d8b2fa76c69aba8241a0c3814005dca",
+    "renameH2": {
+      "0": "Cómo interpretar los contratos pendientes de cierre"
+    }
+  },
+  "/news/migracion-florida-se-desacelera-no-se-revierte-361318": {
+    "sha256": "254853607b6ab01a51865b4e24eb4b2c302b54cbf06d566f846eabfb6915009a",
+    "renameH2": {
+      "0": "Qué cambió en la llegada de nuevos residentes a Florida"
+    }
+  },
+  "/news/reforma-seguros-florida-reduce-costos-mercado-inmobiliario-364065": {
+    "sha256": "e283ddb0f77644677db507a54218b0d75f9a553857c4d5b0c87357de654af28c",
+    "renameH2": {
+      "0": "Cómo incidieron las primas en el costo de mantener una vivienda"
+    }
+  },
+  "/news/bienes-raices-25-por-ciento-economia-florida-nar-360016": {
+    "sha256": "62aeff07f2ae078957c3da3b0ff9b6a1a87bd4aba48f7b1d79d8b155ca82a9fe",
+    "renameH2": {
+      "0": "Cómo se midió el peso inmobiliario en la economía estatal"
+    }
+  },
+  "/news/tasas-hipotecarias-ceden-6-36-por-ciento-tras-dos-semanas-alza-363336": {
+    "sha256": "9c3f050521bd3ca07abbc3960416683de2e662ee445546fbb47a21bd77825eca",
+    "renameH2": {
+      "0": "Qué pasó con la tasa fija después de dos semanas de alzas"
+    }
+  },
+  "/news/estudio-comprar-supera-rentar-florida-miami-362220": {
+    "sha256": "550e419f0fe2d8bec12f572d890f35888dd0c22a9c34cbc35c0b54f17bccbe65",
+    "renameH2": {
+      "0": "Qué costos comparó el estudio en los cinco mercados"
+    }
+  },
+  "/news/protesta-impuestos-inmobiliarios-texas-llc-360008": {
+    "sha256": "6ce375150a59d5308359bdb84ac051e9f0c98d19e8ee88d6b4abfe4bb76cdd73",
+    "renameH2": {
+      "0": "Qué documentos y plazos examinó la nota para propietarios en Texas"
+    }
+  },
+  "/news/perspectiva-hipotecaria-mayo-tasas-estables-360023": {
+    "sha256": "b6a5d3870b34660be90d374bb8349cca3d1d7956e6d4a58056fb749fb84bfa27",
+    "renameH2": {
+      "0": "Qué factores podían alterar el costo hipotecario en mayo"
+    }
+  },
+  "/news/fed-evalua-ajustes-tasas-impacto-visas-e2-eb5-abril-2026": {
+    "sha256": "09b1ab1eaf480bf12983485800ca4811d7e874d4894707accef71648a1344c32",
+    "innerTitle": "subheading",
+    "removeOpeningH2": true
+  },
+  "/news/el-dolar-y-las-monedas-latinoamericanas-en-2026-una-falsa-seguridad": {
+    "sha256": "14ee06d6ff56483b23b92e4e1e15bedc3084af6fe12295bc734418fe4f5a953e",
+    "renameH2": {
+      "0": "Qué riesgos cambiarios pueden quedar ocultos por una moneda estable"
+    }
+  },
+  "/news/reloj-inmobiliario-2026-capital-inteligente": {
+    "sha256": "f157fcfbff5f53871c02f21186d8b1dbd8adee3af497f423b66a9cc6e4c8cff9",
+    "renameH2": {
+      "0": "Qué costos comparar al evaluar el momento de compra"
+    }
+  },
+  "/news/fin-negocios-marginales-visas-e2-mexicanos-2026": {
+    "sha256": "0b693bed83faca923a0cfa827a264ce35e5dabf46a3c8be7eadf8be81add431e",
+    "renameH2": {
+      "0": "Por qué analizar la actividad y la viabilidad del negocio"
+    }
+  },
+  "/news/trampa-llc-sin-ingresos-abril-15-multa": {
+    "sha256": "e61da5d6110ddddbbed6dcf5cceb076134be4fb2406e8f12913ce70940cd9440",
+    "renameH2": {
+      "0": "Qué obligaciones informativas revisa la nota y a qué empresas se refiere"
+    }
+  },
+  "/news/inflacion-mexico-super-peso-poder-adquisitivo": {
+    "sha256": "b3e16be3b9923b1fae0440e0ecf2a8fa43deafdf8d7ffba5684b81a9c275161f",
+    "renameH2": {
+      "0": "Cómo comparar el efecto de la inflación y el tipo de cambio"
+    }
+  },
+  "/news/paradoja-visas-2026-colapso-uscis-rutas-e2-eb5": {
+    "sha256": "254227eca4864076f6b27d8a72e292732156cb68077691f30081b2b01b51b606",
+    "renameH2": {
+      "0": "Qué diferencias examina la nota entre los proyectos E-2 y EB-5"
+    }
+  },
+  "/blog/que-sabes-tu-que-el-mercado-no": {
+    "sha256": "0668bf33fa63af6979417a0189b18a3ae122a685bb3e4d6b5f1700d3d2410965",
+    "insertBefore": {
+      "3": "Qué ventaja tienes frente al mercado",
+      "6": "Cómo distinguir información de capacidad de análisis"
+    }
+  },
+  "/blog/cuanto-vale-lo-que-haces": {
+    "sha256": "364b743cc3b7a877ab583073f8dd9a427a609ef9c3de9fb7178a324e4dac813d",
+    "insertBefore": {
+      "1": "Cómo influye el precio en la percepción de valor",
+      "4": "Qué revisar cuando vendes más y ganas menos"
+    }
+  },
+  "/blog/volatilidad-sin-sentido": {
+    "sha256": "245acef0bb6690027d1f13e48e6c6906098191b3df9b3e0e08d628a0c4fcc9ef",
+    "insertBefore": {
+      "3": "Por qué el precio cambia sin noticias nuevas",
+      "12": "Los límites de predecir el mercado"
+    },
+    "plainText": true
+  },
+  "/blog/quien-regula-a-los-reguladores": {
+    "sha256": "592984ce47535a3ff84e0c2e7e39c6b6cce747125d07b9111392951c4027ea20",
+    "insertBefore": {
+      "3": "Qué protegen las reglas financieras",
+      "12": "Quién puede acceder a las oportunidades"
+    },
+    "plainText": true
+  },
+  "/blog/tres-activos-que-se-pagan-solos-en-menos-de-tres-anos": {
+    "sha256": "a860f7af50d3bb3ffb412d7f9c983c8fb915b15ff23c84123d72b0b2e4944616",
+    "insertBefore": {
+      "3": "Qué cuesta cada activo y qué ingresos genera",
+      "15": "Cómo influye el mercado local en las cifras"
+    },
+    "plainText": true
+  },
+  "/blog/invertir-bienes-raices-estados-unidos-desde-mexico": {
+    "sha256": "4b8cbbd63e16c8b89cbf79a6b715241efe52871873a97ced007b001c120ea339",
+    "headline": "Invertir en bienes raíces en Estados Unidos desde México",
+    "renameH2": {
+      "1": "Cómo comparar mercados y vecindarios",
+      "2": "Cómo estimar el flujo neto desde México",
+      "4": "Quién administrará la propiedad a distancia"
+    }
+  },
+  "/blog/de-que-te-estas-protegiendo": {
+    "sha256": "1ff240a9735d0fa87e04128986fe3fa3626501948bb6001c541bd4c2d77e6e12",
+    "insertBefore": {
+      "2": "Qué amenaza quieres cubrir",
+      "7": "Cómo cambia la protección según la estructura"
+    }
+  },
+  "/blog/florida-verano-punto-inflexion-inmobiliaria-compradores-extranjeros": {
+    "sha256": "e23701f4c69d87c3ce5de866ba828d6a324bdaf442f769595f3758905ed53137",
+    "innerTitle": "remove"
+  },
+  "/blog/irs-calculadora-contratos-largo-plazo-constructoras-inversionistas": {
+    "sha256": "06d9591d74439fab4901afaf5b4cb63a78eb34c1f53142ca3b336a29b77bfc22",
+    "innerTitle": "remove"
+  },
+  "/blog/el-inversionista-sofisticado": {
+    "sha256": "dd739c5180a01b249e3c26f5c6f968233350817ae737fc6585827fe82d114f71",
+    "insertBefore": {
+      "2": "Qué distingue a un inversionista sofisticado",
+      "9": "Los límites de invertir solo en lo conocido"
+    }
+  },
+  "/blog/por-que-los-inversionistas-globales-siguen-comprando-real-estate-en-estados-unidos-en-2026": {
+    "sha256": "fa31c2e33cb2e02c0d791cca1e8260809106f9275debcc11e005dd225b9b7950",
+    "insertBefore": {
+      "2": "Por qué entra capital global al mercado estadounidense",
+      "7": "Cómo influyen el activo y el mercado local"
+    },
+    "plainText": true
+  },
+  "/blog/treasury-irs-pone-la-mira-sobre-el-qsbs-stacking-que-implica-para-empresarios-latam": {
+    "sha256": "fa9412f6b1b8d50d6d2a98677131a8e2111d382d1e88772c738394eafe8ee53f",
+    "insertBefore": {
+      "0": "Qué estrategia examinaba el artículo sobre QSBS",
+      "4": "Por qué importa la sustancia económica"
+    },
+    "plainText": true
+  },
+  "/blog/inflacion-pce-de-abril-el-dato-que-vuelve-a-poner-bajo-presion-al-consumidor-al-dolar-y-a-la-in": {
+    "sha256": "1ffca970a58ec0b72611abcc01f6b94ba7d12146bbee3ac63f3021bbdb4e93a7",
+    "insertBefore": {
+      "0": "Qué mostró el indicador PCE de abril",
+      "18": "Cómo revisar los costos de una propiedad"
+    },
+    "plainText": true
+  },
+  "/blog/inversiones-en-guerra-123": {
+    "sha256": "9ff77f910c30c46fa764ee5fe12345c28a2b6156fdd55e272272baf32e31a0a8",
+    "insertBefore": {
+      "2": "Qué ocurrió durante el conflicto analizado",
+      "12": "Cómo reaccionan los mercados ante la incertidumbre"
+    }
+  },
+  "/blog/subvaluados-o-sobrevaluados-123": {
+    "sha256": "595df13b43e306e8e7db47cc74d9e809fa457969e252e005204097e106fe19bc",
+    "insertBefore": {
+      "2": "Qué diferencia el precio del valor",
+      "9": "Métodos para evaluar un activo antes de comprar"
+    }
+  },
+  "/blog/plan-de-salida-en-las-inversiones": {
+    "sha256": "5b4e2c11398c1b4d01c869de47206549cfd290e3fdd030dcd378db1892db67bb",
+    "headline": "Cómo definir un plan de salida antes de invertir",
+    "insertBefore": {
+      "0": "Qué condiciones justifican una venta",
+      "6": "Cómo fijar límites y revisar el plan"
+    },
+    "removeOpeningH2": true
+  },
+  "/blog/bajada-de-intereses-123": {
+    "sha256": "71a373e395ab19ca3a3f5375dd53b75c014c157550ba4a1da3c5f6074b0633b8",
+    "insertBefore": {
+      "2": "Qué cambia cuando bajan las tasas",
+      "18": "Cómo influye el tipo de cambio en la comparación"
+    }
+  },
+  "/blog/riqueza-medida-en-tiempo-123": {
+    "sha256": "4b96add183b28f737e64ef2cf23dfada24cad79cf8e528c913da299306f76892",
+    "insertBefore": {
+      "2": "Por qué el patrimonio no basta para medir riqueza",
+      "12": "Qué enseña el caso de Roberto y Luis"
+    }
+  },
+  "/blog/apalancamiento-en-inversiones-oportunidades-y-riesgos": {
+    "sha256": "245c60ce7a7f621b9128b22cdc9c659e3dd5dd17abfa9f8979ce4c27a53ace68",
+    "insertBefore": {
+      "0": "Cómo influye la deuda en los resultados de una inversión",
+      "9": "Qué pasa si el ingreso queda por debajo de lo previsto"
+    },
+    "removeOpeningH2": true
+  },
+  "/blog/niveles-y-tipos-de-riesgo-en-una-inversion-2": {
+    "sha256": "c3da366255e58880f66fb2f3f2a74b093d445b352120a1c215906f7856c2c1b2",
+    "headline": "Cómo elegir cuánto riesgo asumir al invertir",
+    "insertBefore": {
+      "4": "Qué pesa más para ti, conservar capital o buscar crecimiento",
+      "8": "Cómo cambia tu decisión según el plazo",
+      "11": "Cuándo la volatilidad altera tu plan"
+    }
+  },
+  "/blog/niveles-y-tipos-de-riesgo": {
+    "sha256": "4e9d16df3b526e7beddd650454030b60431c0b1205e59340d12729053c2110aa",
+    "headline": "Tipos y niveles de riesgo en una inversión",
+    "insertBefore": {
+      "0": "Qué significa riesgo de inversión",
+      "7": "Diferencias entre riesgo bajo, medio y alto",
+      "23": "Qué riesgos conviene identificar antes de invertir"
+    },
+    "removeOpeningH2": true
+  },
+  "/blog/empresas-en-tiempos-de-crisis": {
+    "sha256": "f3913fbcb053b807e0f9975be7b352b00d0da94dcfdba864499cde74784f2090",
+    "headline": "Cómo dirigir una empresa en tiempos de crisis",
+    "insertBefore": {
+      "0": "Qué costos conviene revisar",
+      "24": "Dónde buscar oportunidades operativas"
+    },
+    "removeOpeningH2": true
+  },
+  "/blog/sigue-siendo-fuerte-el-dolar": {
+    "sha256": "3d412ec74838db55e3c261e19af844889362cec35ae85f561eb7e05cd1df03a4",
+    "headline": "Qué sostiene el papel internacional del dólar",
+    "insertBefore": {
+      "0": "El dólar en las reservas internacionales",
+      "8": "Qué ha cambiado en su peso relativo"
+    },
+    "removeOpeningH2": true
+  },
+  "/blog/la-importancia-de-los-derivados": {
+    "sha256": "40b90848b4851015c54d30debfb40623963b6c11550277c712cb611b56424ce9",
+    "headline": "Para qué sirven los derivados financieros",
+    "insertBefore": {
+      "0": "Qué riesgo se intenta cubrir",
+      "11": "Cómo funciona una cobertura de tasa de interés"
+    },
+    "removeOpeningH2": true
+  },
+  "/blog/consistencia-en-el-trading": {
+    "sha256": "74820ebbf5e785a184ec062f5b4639a337c26e6476f308150252222e02f6e7e3",
+    "headline": "Cómo mantener la disciplina en el trading",
+    "insertBefore": {
+      "0": "Cómo definir un plan de operación",
+      "12": "Qué hábitos ayudan a mantener la consistencia"
+    },
+    "removeOpeningH2": true
+  }
+}

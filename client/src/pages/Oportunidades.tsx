@@ -173,11 +173,7 @@ export default function Oportunidades() {
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-6">
-                Oportunidades de inversión en{" "}
-                <span className="gradient-text-primary">Estados Unidos</span>{" "}
-                que no están en el mercado abierto
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-6">Cómo evaluar oportunidades de inversión en <span className="gradient-text-primary">Estados Unidos</span></h1>
             </FadeIn>
 
             <FadeIn delay={0.3}>
@@ -252,10 +248,7 @@ export default function Oportunidades() {
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <FadeIn direction="left">
                 <SectionLabel>El Problema</SectionLabel>
-                <h2 className="text-3xl md:text-4xl font-bold text-[#0B1F3A] leading-tight mb-6">
-                  El problema no es invertir en Estados Unidos…{" "}
-                  <span className="text-primary">Es no saber en qué invertir</span>
-                </h2>
+                <h2 className="text-3xl md:text-4xl font-bold text-[#0B1F3A] leading-tight mb-6">Cómo se seleccionan los proyectos</h2>
                 <p className="text-[#4B5563] text-lg leading-relaxed">
                   Hoy existe demasiada información y demasiadas opciones. Pero pocas están realmente
                   estructuradas para inversionistas serios.
@@ -333,7 +326,7 @@ export default function Oportunidades() {
           <FadeIn>
             <div className="text-center mb-16">
               <SectionLabel>Cómo Funciona</SectionLabel>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#0B1F3A]">Así acceden los miembros a oportunidades</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#0B1F3A]">Qué información recibe cada miembro</h2>
               <Divider />
             </div>
           </FadeIn>
@@ -408,9 +401,7 @@ export default function Oportunidades() {
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <FadeIn direction="left">
                 <SectionLabel light>Criterio de Acceso</SectionLabel>
-                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-6">
-                  No todas las personas pueden participar
-                </h2>
+                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-6">Quién puede participar</h2>
                 <p className="text-slate-400 text-lg leading-relaxed mb-8">
                   El acceso a oportunidades no depende solo del capital. Depende del perfil. Buscamos
                   inversionistas con criterio, no solo con dinero.

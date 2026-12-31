@@ -9,8 +9,9 @@ import { getEpisodesCached } from "./episodes";
  * URLs and never refresh as new content gets published. These endpoints
  * pull from the DB on every request and cache for 10 minutes.
  */
-import { and, desc, eq, lte, sql } from "drizzle-orm";
+import { notInArray, and, desc, eq, lte, sql } from "drizzle-orm";
 import { Router } from "express";
+import { mergedNewsSlugs } from "./consolidation";
 import { blogPosts, newsArticles } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { buildBlogRss } from "./blog-rss";
@@ -36,7 +37,7 @@ const STATIC_URLS: Array<{ loc: string; priority: string; changefreq: string }> 
   { loc: "/tierra-estrategica", priority: "0.8", changefreq: "monthly" },
   { loc: "/renta-garantizada", priority: "0.8", changefreq: "monthly" },
   { loc: "/activos-disponibles", priority: "0.8", changefreq: "monthly" },
-  { loc: "/llc", priority: "0.9", changefreq: "monthly" },
+  { loc: "/grupo-empresarial-edmundo", priority: "0.8", changefreq: "monthly" },
   { loc: "/formacion", priority: "0.7", changefreq: "monthly" },
   { loc: "/expansion-internacional-empresas", priority: "0.7", changefreq: "monthly" },
   { loc: "/podcast", priority: "0.6", changefreq: "monthly" },
@@ -122,7 +123,7 @@ async function fetchPublishedNews(limit = 1000): Promise<SimplePost[]> {
       updatedAt: newsArticles.updatedAt,
     })
     .from(newsArticles)
-    .where(and(eq(newsArticles.status, "published"), lte(publishedDate, new Date())))
+    .where(and(eq(newsArticles.status, "published"), lte(publishedDate, new Date()), notInArray(newsArticles.slug, mergedNewsSlugs)))
     .orderBy(desc(publishedDate), desc(newsArticles.id))
     .limit(limit);
   return rows.map((r) => ({

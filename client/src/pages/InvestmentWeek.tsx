@@ -109,10 +109,7 @@ export default function InvestmentWeek() {
               </div>
 
               {/* Título */}
-              <h1 className="text-[2.5rem] md:text-5xl lg:text-[3rem] font-bold text-white leading-[1.08] mb-3">
-                Investment<br />
-                <span className="text-primary">Week</span>
-              </h1>
+              <h1 className="text-[2.5rem] md:text-5xl lg:text-[3rem] font-bold text-white leading-[1.08] mb-3">Investment Week en <span className="text-primary">Estados Unidos</span></h1>
 
               {/* Subtítulo */}
               {/* Sede, fecha y tema de cada edición, tal como vienen del CMS. */}
@@ -254,9 +251,7 @@ export default function InvestmentWeek() {
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
             <FadeIn>
               <div>
-                <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-6">
-                  No es un seminario. <span className="text-primary">Es una experiencia en terreno</span>
-                </h2>
+                <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-6">Qué se visita durante la semana</h2>
                 <p className="text-[#4B5563] text-lg leading-relaxed mb-8">Durante el fin de semana:</p>
                 <div className="space-y-4">
                   {[
@@ -433,9 +428,7 @@ export default function InvestmentWeek() {
         <div className="container">
           <FadeIn>
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl text-white">
-                Aquí no vienes a escuchar… <span className="text-primary">vienes a ver, analizar y decidir</span>
-              </h2>
+              <h2 className="text-3xl md:text-4xl text-white">Qué se analiza en cada proyecto</h2>
             </div>
           </FadeIn>
 
@@ -496,7 +489,7 @@ export default function InvestmentWeek() {
         <div className="container">
           <FadeIn>
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl text-white mb-4">¿Quieres aplicar a esta experiencia?</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-4">Cómo postularse</h2>
               <p className="text-slate-400 mb-8">El cupo es limitado. La selección es por perfil.</p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Button onClick={() => openWhatsApp(WHATSAPP_PHONE, WA_APPLY)} className="bg-primary hover:bg-blue-600 text-white px-10 py-6 text-lg gap-2 shadow-lg shadow-blue-600/25">

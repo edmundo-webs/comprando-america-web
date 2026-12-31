@@ -472,10 +472,7 @@ export function CumbreDigitalPage({ fuente, registroId, seoPath }: Props) {
               fontSize: "clamp(1.6rem, 2.6vw, 2.35rem)",
               fontWeight: 700, color: "#fff",
               lineHeight: 1.2, marginTop: 0, marginBottom: 16,
-            }}>
-              Casas, Negocios y Visas.{" "}
-              <span style={{ color: GOLD }}>No inviertas sin estrategia.</span>
-            </h1>
+            }}>Cumbre Digital de Comprando América™{fechaConfirmada && CUMBRE?.inicio.startsWith("2027-") ? " 2027" : ""}</h1>
 
             <p style={{
               fontFamily: FB, fontSize: "0.95rem", color: OFF_WHITE,
@@ -495,6 +492,7 @@ export function CumbreDigitalPage({ fuente, registroId, seoPath }: Props) {
               fontFamily: FB, fontSize: "0.86rem", fontWeight: 500,
               color: "#fff", lineHeight: 1.6,
             }}>
+              <h2 style={{fontSize:"inherit", fontWeight:700}}>{CUMBRE.inicio.startsWith("2027-01-16") ? "Fecha y horario de la tercera edición" : "Fecha y horario de la Cumbre"}</h2>
               {CUMBRE.cancelado ? `Cancelada · ${datosDe(CUMBRE)}` : datosDe(CUMBRE)}
             </div>}
             {CUMBRE && !CUMBRE.cancelado && CUMBRE.transmision && (
@@ -527,9 +525,7 @@ export function CumbreDigitalPage({ fuente, registroId, seoPath }: Props) {
             <h2 style={{
               fontFamily: FD, fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)",
               color: "#fff", marginTop: 0, marginBottom: 8,
-            }}>
-              Las 6 conversaciones de la Cumbre
-            </h2>
+            }}>Programa de casas, negocios y visas</h2>
             <p style={{ fontFamily: FB, fontSize: "0.84rem", color: SLATE, margin: 0 }}>
               Bloques de 45 minutos aproximados
             </p>
@@ -616,9 +612,7 @@ export function CumbreDigitalPage({ fuente, registroId, seoPath }: Props) {
           <h2 style={{
             fontFamily: FD, fontSize: "clamp(1.35rem, 2.4vw, 1.85rem)",
             color: "#fff", marginTop: 0, marginBottom: 22, lineHeight: 1.3,
-          }}>
-            Seis horas antes de una decisión que puede acompañarte años.
-          </h2>
+          }}>Registro gratuito</h2>
           <RegistroForm {...formProps} fechaConfirmada={fechaConfirmada} />
         </div>
       </section>

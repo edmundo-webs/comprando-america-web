@@ -1,3 +1,4 @@
+import { publicArticle } from "./routes/editorial";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -5,7 +6,7 @@ import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
 import { getDb } from "./db";
-import { ctaClicks, diagnosticResponses, leads as leadsTable } from "../drizzle/schema";
+import { type NewsArticle, type BlogPost, ctaClicks, diagnosticResponses, leads as leadsTable } from "../drizzle/schema";
 import { desc, gte, sql as dsql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { NOT_ADMIN_ERR_MSG } from "@shared/const";
@@ -193,11 +194,12 @@ export const appRouter = router({
   blogPosts: router({
     // Public: list published posts
     listPublished: publicProcedure.query(async () => {
-      return await db.getPublishedBlogPosts();
+      return (await db.getPublishedBlogPosts()).map((row: BlogPost) => publicArticle("blog", row));
     }),
     // Public: get post by slug
     getBySlug: publicProcedure.input(z.object({ slug: z.string() })).query(async ({ input }) => {
-      return await db.getBlogPostBySlug(input.slug);
+      const row = await db.getBlogPostBySlug(input.slug);
+      return row ? publicArticle("blog",row) : row;
     }),
     // CMS: list all posts
     listAll: protectedProcedure.query(async ({ ctx }) => {
@@ -257,19 +259,19 @@ export const appRouter = router({
     getLatest: publicProcedure
       .input(z.object({ limit: z.number().default(20) }))
       .query(async ({ input }) => {
-        return await db.getLatestNewsArticles(input.limit);
+        return (await db.getLatestNewsArticles(input.limit)).map((row: NewsArticle) => publicArticle("news", row));
       }),
     // Public: get news by category
     getByCategory: publicProcedure
       .input(z.object({ category: z.string(), limit: z.number().default(20) }))
       .query(async ({ input }) => {
-        return await db.getNewsArticlesByCategory(input.category, input.limit);
+        return (await db.getNewsArticlesByCategory(input.category, input.limit)).map((row: NewsArticle) => publicArticle("news", row));
       }),
     // Public: search news
     search: publicProcedure
       .input(z.object({ query: z.string(), limit: z.number().default(20) }))
       .query(async ({ input }) => {
-        return await db.searchNewsArticles(input.query, input.limit);
+        return (await db.searchNewsArticles(input.query, input.limit)).map((row: NewsArticle) => publicArticle("news", row));
       }),
     // Public: get single article by id
     getById: publicProcedure
@@ -281,7 +283,8 @@ export const appRouter = router({
     getBySlug: publicProcedure
       .input(z.object({ slug: z.string() }))
       .query(async ({ input }) => {
-        return await db.getNewsArticleBySlug(input.slug);
+        const row = await db.getNewsArticleBySlug(input.slug);
+        return row ? publicArticle("news",row) : row;
       }),
     // Admin: create article (manual)
     create: protectedProcedure

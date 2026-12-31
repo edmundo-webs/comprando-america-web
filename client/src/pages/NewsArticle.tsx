@@ -238,7 +238,7 @@ export default function NewsArticle() {
       <section className="pb-16">
         <div className="container">
           <div className="max-w-3xl mx-auto">
-            <article className="prose prose-invert prose-lg max-w-none
+            <article className="prose prose-invert prose-lg max-w-none [overflow-wrap:anywhere] [&_table]:block [&_table]:overflow-x-auto
               prose-headings:font-serif prose-headings:text-white
               prose-p:text-white/80 prose-p:leading-relaxed
               prose-a:text-primary prose-a:no-underline hover:prose-a:underline

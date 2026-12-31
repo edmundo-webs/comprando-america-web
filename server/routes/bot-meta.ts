@@ -1,3 +1,5 @@
+import { pageCopy } from "../../shared/page-copy";
+import { publicArticle } from "./editorial";
 /**
  * Bot-aware meta middleware.
  *
@@ -147,6 +149,8 @@ function htmlToText(raw: string | null | undefined): string {
 
 interface MetaPayload {
   title: string;
+  headline?: string;
+  headings?: string[];
   description: string;
   url: string;
   image: string;
@@ -179,7 +183,8 @@ function renderShim(m: MetaPayload): string {
     .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean)
-    .map((p) => `<p>${e(p).replace(/\n/g, "<br />")}</p>`)
+    .map(p => p.split("\n").map(line => m.headings?.includes(line.trim())
+      ? `<h2>${e(line.trim())}</h2>` : `<p>${e(line)}</p>`).join("\n"))
     .join("\n");
 
   const bylineBits = [
@@ -211,7 +216,7 @@ ${jsonLd}
 </head>
 <body>
 <article>
-<h1>${e(m.title)}</h1>
+<h1>${e(m.headline || m.title)}</h1>
 ${byline}
 <p>${e(m.description)}</p>
 ${paragraphs}
@@ -233,7 +238,7 @@ export function articleWithAppShell(meta: MetaPayload): string {
     .replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, "");
   const readable = `<div class="readable-article"><nav><a href="/">Comprando América</a> · <a href="/blog">Blog</a> · <a href="/news">Noticias</a></nav><main>${body}</main></div>`;
   const styles = '<style>.readable-article{max-width:900px;margin:auto;padding:24px;font:18px/1.7 system-ui,sans-serif;overflow-wrap:anywhere}.readable-article a{color:#16446d;text-decoration:underline}.readable-article h1{font-size:clamp(1.8rem,5vw,2.5rem)}.readable-article p{margin-block:1em}</style>';
-  return html.replace("</head>", head + styles + "</head>")
+  return html.replace(/<link\b[^>]*hreflang=[^>]*>/gi, "").replace("</head>", () => head + styles + "</head>")
     .replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${readable}</div>`);
 }
 
@@ -256,16 +261,19 @@ async function metaForNews(slug: string): Promise<MetaPayload | null> {
     .from(newsArticles)
     .where(eq(newsArticles.slug, slug))
     .limit(1);
-  const row: any = rows[0];
+  const row: any = rows[0] && publicArticle("news", rows[0]);
   if (!row || row.status !== "published") return null;
   const url = `${BASE}/news/${slug}`;
+  const copy = pageCopy(`/news/${slug}`);
   const image = row.imageUrl && /^https?:\/\//.test(row.imageUrl) ? row.imageUrl : DEFAULT_IMAGE;
-  const description = (row.description || "").slice(0, 200) || "Noticias para inversionistas latinos en EE.UU.";
+  const description = copy?.description || (row.description || "").slice(0, 200) || "Noticias para inversionistas latinos en EE.UU.";
   const pub = row.publishedAtInternal || row.publishedAt;
   const bodyText = htmlToText(row.body || row.content || row.rawContent);
   const author = row.author || DEFAULT_AUTHOR;
   return {
-    title: `${row.title} | Comprando América`,
+    title: copy?.title ?? `${row.title} | Comprando América`,
+    headline: row.title,
+    headings: Array.from(String(row.body || row.content || "").matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi), m => htmlToText(m[1])),
     description,
     url,
     image,
@@ -299,7 +307,7 @@ async function metaForBlog(slug: string): Promise<MetaPayload | null> {
   const db = await getDb();
   if (!db) throw new Error("Published articles temporarily unavailable");
   const rows = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
-  const row: any = rows[0];
+  const row: any = rows[0] && publicArticle("blog", rows[0]);
   if (!row || row.status !== "published") return null;
 
   // Look up the real author from `users` when the post has a `createdBy` FK.
@@ -325,14 +333,17 @@ async function metaForBlog(slug: string): Promise<MetaPayload | null> {
   const authorIsPerson = author !== DEFAULT_AUTHOR;
 
   const url = `${BASE}/blog/${slug}`;
+  const copy = pageCopy(`/blog/${slug}`);
   const image = row.featuredImage && /^https?:\/\//.test(row.featuredImage) ? row.featuredImage : DEFAULT_IMAGE;
-  const description = (row.excerpt || row.metaDescription || "").slice(0, 200) ||
+  const description = copy?.description || (row.excerpt || row.metaDescription || "").slice(0, 200) ||
     "Blog de Comprando América — análisis profundo de inversión y migración a EE.UU.";
   // Prefer pre-rendered htmlContent (already sanitized/rendered), fall back
   // to the raw content field (Markdown or HTML — htmlToText handles both).
-  const bodyText = htmlToText(row.htmlContent || row.content);
+  const bodyText = htmlToText(row.content !== rows[0].content ? row.content : row.htmlContent || row.content);
   return {
-    title: `${row.title} | Comprando América`,
+    title: copy?.title ?? `${row.title} | Comprando América`,
+    headline: row.title,
+    headings: Array.from(String(row.body || row.content || "").matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi), m => htmlToText(m[1])),
     description,
     url,
     image,

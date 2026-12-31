@@ -224,7 +224,7 @@ const RUTAS = [
       "Evalúo una ruta migratoria real hacia Estados Unidos vinculada a una inversión o a la operación de un negocio.",
     orienta:
       "Visa E-2, estrategias de residencia a través de inversión y negocios reales en operación, con el acompañamiento de abogados y contadores certificados.",
-    href: "/visa-e2-inversion-en-estados-unidos",
+    href: "/visa-e2-inversionista-usa",
   },
   {
     id: "oportunidades",
@@ -1027,10 +1027,7 @@ export default function Home() {
             transition={{ duration: 0.9, ease: "easeOut" }}
             className="max-w-3xl"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-8 font-light">
-              ¿Qué estás intentando{" "}
-              <span className="font-bold text-white">construir?</span>
-            </h1>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-8 font-light">Invertir y emprender en <span className="font-bold text-white">Estados Unidos</span> con Comprando América™</h1>
 
             <p className="mb-6 max-w-2xl text-lg leading-relaxed text-slate-300">
               Información y acompañamiento para invertir y emprender en Estados Unidos.
@@ -1100,7 +1097,7 @@ export default function Home() {
                 El ecosistema
               </p>
               <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">
-                ¿Cómo funciona Comprando América?
+                Elige tu objetivo de inversión
               </h2>
               <p className="text-[#6B7280] text-lg max-w-2xl mx-auto">
                 Comprando América no es un portafolio de productos. Es un
@@ -1261,9 +1258,7 @@ export default function Home() {
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-4 font-mono">
                 Equipo multidisciplinario
               </p>
-              <h2 className="text-3xl md:text-4xl text-white mb-4">
-                ¿Quién te acompaña en cada decisión?
-              </h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-4">Conoce al equipo y su experiencia</h2>
               <p className="text-slate-400 text-lg max-w-xl mx-auto">
                 Conoce a las nueve personas que te acompañan en temas de negocios, inversión y patrimonio.
               </p>
@@ -1606,9 +1601,7 @@ export default function Home() {
                 <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                   El núcleo del ecosistema
                 </p>
-                <h2 className="text-3xl md:text-4xl text-white mb-6">
-                  Grupo Empresarial de Edmundo
-                </h2>
+                <h2 className="text-3xl md:text-4xl text-white mb-6">Grupo Empresarial de Edmundo</h2>
                 <p className="text-slate-300 text-lg leading-relaxed mb-6">
                   El criterio no se construye solo. Se construye contrastando
                   decisiones con otros empresarios que ya están ejecutando.
@@ -1632,7 +1625,7 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <a href="/circulo-cercano">
+                <a href="/grupo-empresarial-edmundo">
                   <Button className="bg-primary hover:bg-blue-600 text-white gap-2 shadow-lg shadow-blue-600/25">
                     Conocer el Grupo Empresarial{" "}
                     <ArrowRight className="w-4 h-4" />
@@ -1710,10 +1703,7 @@ export default function Home() {
               <p className="text-blue-400 text-xs font-semibold tracking-[0.3em] uppercase font-mono mb-6">
                 GPS · Evaluación de perfil
               </p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl text-white mb-6 leading-tight">
-                Antes de elegir una inversión, conviene entender cuál estrategia
-                hace sentido para tu patrimonio.
-              </h2>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl text-white mb-6 leading-tight">Cómo solicitar una evaluación</h2>
               <p className="text-slate-400 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
                 El GPS de Comprando América te ayuda a identificar tu perfil,
                 trazar tu ruta y evaluar tu capital en minutos. Sin compromiso.

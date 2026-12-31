@@ -184,10 +184,7 @@ export default function Podcast() {
                 </span>
 
                 {/* Title */}
-                <h1 className="text-4xl md:text-5xl font-serif text-white leading-[1.1] mb-6">
-                  Comprando América<br />
-                  <span className="text-base md:text-lg font-sans font-normal text-white/80">Podcast de Inversión en Estados Unidos</span>
-                </h1>
+                <h1 className="text-4xl md:text-5xl font-serif text-white leading-[1.1] mb-6">Podcast de Comprando América™ sobre inversión en Estados Unidos</h1>
 
                 {/* Underline */}
                 <div className="w-16 h-1 bg-primary mb-6" />
@@ -298,7 +295,7 @@ export default function Podcast() {
         <div className="container">
           <FadeIn>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">¿Por qué escuchar este podcast?</h2>
+              <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">Episodios sobre negocios y bienes raíces</h2>
               <div className="w-16 h-1 bg-primary mb-8" />
               
               <p className="text-lg text-white/60 leading-relaxed mb-10">
@@ -323,7 +320,7 @@ export default function Podcast() {
                   <Mic className="w-5 h-5" />
                   Escuchar el podcast ahora
                 </a>
-                <a href="https://comprandoamerica.com/formacion/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded transition-colors">
+                <a href="https://comprandoamerica.com/formacion" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded transition-colors">
                   <BookOpen className="w-5 h-5" />
                   Conoce nuestro programa educativo
                 </a>
@@ -338,7 +335,7 @@ export default function Podcast() {
         <div className="container">
           <FadeIn>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">¿Para quién es este podcast?</h2>
+              <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">Dónde escuchar el podcast</h2>
               <div className="w-16 h-1 bg-primary mb-8" />
               
               <p className="text-lg text-white/60 leading-relaxed mb-10">
@@ -386,7 +383,7 @@ export default function Podcast() {
                   <Mic className="w-5 h-5" />
                   Escuchar el podcast ahora
                 </a>
-                <a href="https://comprandoamerica.com/formacion/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded transition-colors">
+                <a href="https://comprandoamerica.com/formacion" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded transition-colors">
                   <BookOpen className="w-5 h-5" />
                   Conoce nuestro programa educativo
                 </a>

@@ -47,7 +47,7 @@ export default function Footer() {
               <li><a href="/membresia" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Grupo Empresarial de Edmundo</a></li>
               <li><a href="/oportunidades-de-inversion-en-estados-unidos" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Oportunidades</a></li>
               <li><a href="/estructura-empresarial-en-estados-unidos" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Estructura Empresarial</a></li>
-              <li><a href="/visa-e2-inversion-en-estados-unidos" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Visa E-2</a></li>
+              <li><a href="/visa-e2-inversionista-usa" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Visa E-2</a></li>
               <li><a href="/bienes-raices-en-usa" className="text-white/50 hover:text-blue-400 text-sm transition-colors">Bienes Raíces</a></li>
             </ul>
           </div>

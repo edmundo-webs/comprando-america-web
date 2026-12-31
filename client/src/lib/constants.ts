@@ -9,12 +9,12 @@ export const IMAGES = {
 };
 
 export const EXTERNAL_LINKS = {
-  membresia: "https://comprandoamerica.com/membresia/",
-  formacion: "https://comprandoamerica.com/formacion/",
+  membresia: "https://comprandoamerica.com/membresia",
+  formacion: "https://comprandoamerica.com/formacion",
   visaE2: "https://comprandoamerica.com/visa-e2-inversionista-usa/",
   bienesRaices: "https://comprandoamerica.com/bienes-raices-en-usa/",
-  estructura: "https://comprandoamerica.com/estructura-de-inversion-en-usa/",
-  expansion: "https://comprandoamerica.com/expansion-internacional-empresas/",
+  estructura: "https://comprandoamerica.com/estructura-de-inversion-en-usa",
+  expansion: "https://comprandoamerica.com/expansion-internacional-empresas",
   blog: "https://www.comprandoamerica.com/blog",
   podcast: "https://www.comprandoamerica.com/podcast",
   quienesSomos: "https://www.comprandoamerica.com/quienes-somos",
@@ -25,7 +25,7 @@ export const EXTERNAL_LINKS = {
 
 export const NAV_ITEMS = [
   { label: "Grupo Empresarial de Edmundo", href: "/grupo-empresarial-edmundo" },
-  { label: "LLC", href: "/llc" },
+  { label: "LLC", href: "/estructura-empresarial-en-estados-unidos" },
 ];
 
 export const STATS = [

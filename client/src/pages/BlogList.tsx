@@ -106,9 +106,7 @@ export default function BlogList() {
               <span className="inline-block text-primary text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                 Recursos
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1] mb-6">
-                Blog de Inversión en <span className="gradient-text-primary">Estados Unidos</span>
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1] mb-6">Blog de inversión y emprendimiento en <span className="gradient-text-primary">Estados Unidos</span></h1>
               <p className="text-lg md:text-xl text-white/60 leading-relaxed mb-10 max-w-2xl">
                 Estrategias, análisis y consejos de expertos para inversionistas que buscan oportunidades en el mercado estadounidense.
               </p>
@@ -137,6 +135,20 @@ export default function BlogList() {
         </div>
       </section>
 
+      {!searchQuery && (
+        <div className="container grid md:grid-cols-3 gap-6 pt-10">
+          {[
+            ["Guías de inversión inmobiliaria", "Invertir desde México", "/blog/invertir-bienes-raices-estados-unidos-desde-mexico"],
+            ["Cómo evaluar un negocio", "Comprar un negocio existente", "/blog/comprar-negocio-existente-estados-unidos"],
+            ["Riesgos y decisiones de inversión", "Elegir cuánto riesgo asumir", "/blog/niveles-y-tipos-de-riesgo-en-una-inversion-2"],
+          ].map(([topic,label,href]) => (
+            <div key={href}>
+              <h2 className="text-xl font-serif text-white mb-2">{topic}</h2>
+              <a className="text-blue-300 underline" href={href}>{label}</a>
+            </div>
+          ))}
+        </div>
+      )}
       {/* ═══ BLOG GRID ═══ */}
       <section className="section-dark py-24 md:py-32">
         <div className="container">
@@ -163,6 +175,7 @@ export default function BlogList() {
           ) : (
             <>
               <div className="mb-8">
+                <h2 className="text-2xl font-serif text-white mb-3">{searchQuery ? "Resultados de búsqueda" : "Artículos recientes"}</h2>
                 <p className="text-white/60 text-sm">
                   Mostrando <span className="text-primary font-semibold">{filteredBlogs.length}</span> artículos
                 </p>

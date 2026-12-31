@@ -1,3 +1,5 @@
+import SEOHead from "@/components/SEOHead";
+import { pageCopy } from "@shared/page-copy";
 import AnalyticsPreferences from "./components/AnalyticsPreferences";
 import { isClarityPublicPath } from "./lib/clarity";
 import { Toaster } from "@/components/ui/sonner";
@@ -137,11 +139,14 @@ function Router() {
 
 function App() {
   const [path] = useLocation();
+  const route = path.replace(/\/$/, "") || "/";
+  const fallback = ["/activos-disponibles", "/formacion", "/expansion-internacional-empresas", "/podcast", "/terminos", "/privacidad", "/disclaimers", "/gps", "/grupo-empresarial-edmundo"].includes(route) ? pageCopy(route) : undefined;
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
+          {fallback && <SEOHead path={route} {...fallback} />}
           {isClarityPublicPath(path) ? <Router /> : <div data-clarity-mask="true" data-clarity-excluded-route><Router /></div>}
           <AnalyticsPreferences />
         </TooltipProvider>

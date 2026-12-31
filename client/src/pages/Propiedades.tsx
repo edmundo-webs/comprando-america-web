@@ -415,12 +415,7 @@ export default function Propiedades() {
             <span style={{ fontFamily: "'Inter',sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.3em", color: BLUE_LIGHT, textTransform: "uppercase" }}>Comprando América · Propiedades</span>
           </div>
 
-          <h1 style={{ fontFamily: "'Manrope','Inter',sans-serif", fontSize: "clamp(30px,5vw,54px)", fontWeight: 900, color: "#fff", lineHeight: 1.1, marginBottom: "18px" }}>
-            Propiedades en{" "}
-            <span style={{ background: `linear-gradient(135deg, ${GOLD}, ${GOLD_LIGHT})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              Estados Unidos
-            </span>
-          </h1>
+          <h1 style={{ fontFamily: "'Manrope','Inter',sans-serif", fontSize: "clamp(30px,5vw,54px)", fontWeight: 900, color: "#fff", lineHeight: 1.1, marginBottom: "18px" }}>Propiedades en Estados Unidos para evaluar</h1>
 
           <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "15px", color: "#8FA5C0", lineHeight: 1.75, maxWidth: "520px", margin: "0 auto 36px" }}>
             Oportunidades filtradas con cap rates documentados. Expande cada tarjeta para ver el retorno de inversión o los detalles de la propiedad.
@@ -454,6 +449,8 @@ export default function Propiedades() {
 
       {/* ── Grid ── */}
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "48px 24px 80px" }}>
+        <h2 className="text-2xl font-bold text-white mb-3">Qué datos comparar por propiedad</h2>
+        <p className="text-slate-300 mb-6">Revisa la ubicación, el precio y la disponibilidad en cada ficha.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))", gap: "20px" }}>
           {disponibles.map(p =>
             p.bloqueada
@@ -491,9 +488,7 @@ export default function Propiedades() {
           <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.3em", color: BLUE_LIGHT, textTransform: "uppercase", marginBottom: "12px" }}>
             ¿No encuentras lo que buscas?
           </p>
-          <h2 style={{ fontFamily: "'Manrope','Inter',sans-serif", fontSize: "clamp(20px,3vw,32px)", fontWeight: 800, color: "#fff", marginBottom: "12px" }}>
-            Cuéntanos tu objetivo y capital disponible.
-          </h2>
+          <h2 style={{ fontFamily: "'Manrope','Inter',sans-serif", fontSize: "clamp(20px,3vw,32px)", fontWeight: 800, color: "#fff", marginBottom: "12px" }}>Cómo solicitar la ficha del inmueble</h2>
           <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "14px", color: "#8FA5C0", lineHeight: 1.7, maxWidth: "460px", margin: "0 auto 28px" }}>
             Te mostramos propiedades que se ajusten a tu perfil inversionista — desde entrada hasta portafolio.
           </p>

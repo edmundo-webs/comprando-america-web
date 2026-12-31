@@ -179,7 +179,7 @@ const VEHICLE_DATA: VehicleEntry[] = [
     participacion: ["no-operar", "supervisar", "activo", "nosc"],
     objetivos: ["patrimonio", "ingresos", "empresa", "familia", "explorar"],
     prioridades: ["acceso", "flujo", "proteccion", "crecimiento", "migracion", "apreciacion"],
-    href: "/circulo-cercano",
+    href: "/grupo-empresarial-edmundo",
   },
   {
     id: "tierra-estrategica", nombre: "Fondo de Tierra Estratégica", frase: "Flujo en dólares, apreciación patrimonial y gestión profesional",
@@ -539,14 +539,12 @@ function Screen1({ onSelect, desdeDiagnostico }: { onSelect: (id: string) => voi
           </span>
         </div>
 
-        <h1 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(28px,4.8vw,58px)", fontWeight: 700, color: "#fff", lineHeight: 1.15, marginBottom: "18px", textShadow: "0 4px 32px rgba(0,0,0,0.6)" }}>
-          ¿Qué estás tratando de construir<br />
-          <em style={{ color: GOLD_LIGHT, fontStyle: "italic" }}>en Estados Unidos?</em>
-        </h1>
+        <h1 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(28px,4.8vw,58px)", fontWeight: 700, color: "#fff", lineHeight: 1.15, marginBottom: "18px", textShadow: "0 4px 32px rgba(0,0,0,0.6)" }}>Evalúa tu proyecto en <em style={{ color: GOLD_LIGHT, fontStyle: "italic" }}>Estados Unidos</em></h1>
         <p style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(15px,2vw,19px)", fontStyle: "italic", color: `${GOLD_LIGHT}BB`, marginBottom: "12px", lineHeight: 1.7, maxWidth: "520px", margin: "0 auto 24px" }}>
           "No necesitas más oportunidades.<br />Necesitas saber cuál tiene sentido para ti."
         </p>
 
+        <h2 className="text-xl text-white">Qué objetivo quieres alcanzar</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: "12px", textAlign: "left", marginTop: "36px" }}>
           {OPCIONES_1.map((op) => {
             const isH = hovered === op.id;
@@ -1791,7 +1789,7 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
                 <div style={{ marginBottom: "16px" }}>
                   <span style={{ fontFamily: "'Inter',sans-serif", fontSize: "9px", fontWeight: 700, letterSpacing: "0.3em", color: GOLD, textTransform: "uppercase" as const, background: `${GOLD}15`, border: `1px solid ${GOLD}40`, borderRadius: "20px", padding: "5px 14px" }}>Diagnóstico Final</span>
                 </div>
-                <h2 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(22px,3vw,34px)", fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: "24px" }}>Tu siguiente paso</h2>
+                <h2 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(22px,3vw,34px)", fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: "24px" }}>Qué pasos puedes explorar según tus respuestas</h2>
 
                 <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
                   {/* Burbuja asesor */}

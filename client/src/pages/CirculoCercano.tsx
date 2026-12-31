@@ -125,13 +125,7 @@ export default function CirculoCercano() {
                 </span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.0] tracking-tight mb-6">
-                No tienes que
-                <br />
-                <span className="text-blue-400">recorrer este</span>
-                <br />
-                camino solo.
-              </h1>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.0] tracking-tight mb-6">Grupo Empresarial de <span className="text-blue-400">Edmundo Treviño</span></h1>
 
               <p className="text-slate-300 text-lg leading-relaxed mb-10 max-w-md">
                 Si estás explorando Estados Unidos para invertir o proteger patrimonio,
@@ -184,7 +178,7 @@ export default function CirculoCercano() {
               <span className="text-blue-400 text-xs font-mono font-semibold tracking-[0.3em] uppercase">Un mensaje personal</span>
               <div className="w-8 h-0.5 bg-primary/50" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">Edmundo Treviño</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">Quiénes forman la comunidad</h2>
             <p className="text-slate-500 text-sm mt-2">Fundador · Comprando América</p>
           </FadeIn>
 
@@ -384,10 +378,7 @@ export default function CirculoCercano() {
               <span className="text-blue-400 text-xs font-mono font-semibold tracking-[0.3em] uppercase">¿Cómo puedo ayudarte?</span>
               <div className="w-8 h-0.5 bg-primary/50" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
-              Siete dimensiones donde
-              <br />el círculo marca la diferencia.
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-4">Cómo se acompañan los empresarios</h2>
             <p className="text-slate-400">Selecciona cada área para entender cómo aplica a tu situación.</p>
           </FadeIn>
 
@@ -1142,7 +1133,7 @@ export default function CirculoCercano() {
             </p>
 
             <div className="bg-[#0F2542] border border-[#1E3A5F] rounded-2xl p-7 mb-10 text-left max-w-xl mx-auto">
-              <p className="text-white font-bold mb-2">Solicita una sesión de diagnóstico estratégico.</p>
+              <h2 className="text-white font-bold mb-2">Cómo solicitar una sesión de diagnóstico</h2>
               <p className="text-slate-400 text-sm leading-relaxed">
                 Una conversación honesta donde evaluamos si el Grupo Empresarial de Edmundo tiene sentido para tu situación. Sin compromiso. Sin presión.
               </p>

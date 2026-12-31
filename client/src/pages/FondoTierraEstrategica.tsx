@@ -119,10 +119,7 @@ export default function FondoTierraEstrategica() {
               </p>
 
               {/* Headline */}
-              <h1 className="text-3xl md:text-5xl text-white leading-tight mb-3">
-                Fondo de{" "}
-                <span className="gradient-text-primary">Tierra Estratégica</span>
-              </h1>
+              <h1 className="text-3xl md:text-5xl text-white leading-tight mb-3">Fondo de Tierra Estratégica en <span className="gradient-text-primary">Estados Unidos</span></h1>
 
               {/* Subhead — 1 línea */}
               <p className="text-slate-400 text-base md:text-lg mb-6 max-w-xl">
@@ -270,9 +267,7 @@ export default function FondoTierraEstrategica() {
                 <p className="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">
                   El activo
                 </p>
-                <h2 className="text-3xl md:text-4xl text-white mb-4">
-                  ¿Qué compra realmente el fondo?
-                </h2>
+                <h2 className="text-3xl md:text-4xl text-white mb-4">Qué terrenos evalúa el fondo</h2>
                 <p className="text-slate-400 text-lg leading-relaxed">
                   No se trata solo de casas móviles.
                 </p>
@@ -410,9 +405,7 @@ export default function FondoTierraEstrategica() {
               <p className="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">
                 Ejemplo simple
               </p>
-              <h2 className="text-3xl md:text-4xl text-white mb-8">
-                La lógica económica del modelo
-              </h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-8">De qué depende el resultado</h2>
             </FadeIn>
 
             <FadeIn delay={0.1}>
@@ -543,9 +536,7 @@ export default function FondoTierraEstrategica() {
                 <p className="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">
                   Transparencia
                 </p>
-                <h2 className="text-3xl md:text-4xl text-white mb-4">
-                  Riesgos principales
-                </h2>
+                <h2 className="text-3xl md:text-4xl text-white mb-4">Riesgos y plazos que debes revisar</h2>
                 <p className="text-slate-400 leading-relaxed">
                   Toda inversión tiene riesgos. Comprando América los comunica con
                   claridad porque la confianza se construye con información real, no con

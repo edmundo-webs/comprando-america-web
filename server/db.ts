@@ -1,4 +1,5 @@
-import { eq, desc, and, like, inArray, lt, sql } from "drizzle-orm";
+import { mergedNewsSlugs } from "./routes/consolidation";
+import { notInArray, eq, desc, and, like, inArray, lt, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import { InsertUser, users, blogPosts, BlogPost, InsertBlogPost, newsArticles, NewsArticle, InsertNewsArticle, newsFeeds, NewsFeed, InsertNewsFeed, newsSubscribers, NewsSubscriber, InsertNewsSubscriber, leads, Lead, InsertLead } from "../drizzle/schema";
@@ -254,7 +255,7 @@ export async function getLatestNewsArticles(limit: number = 20) {
     return [];
   }
   return await db.select().from(newsArticles)
-    .where(eq(newsArticles.status, "published"))
+    .where(and(eq(newsArticles.status, "published"), notInArray(newsArticles.slug, mergedNewsSlugs)))
     .orderBy(desc(newsArticles.publishedAt)).limit(limit);
 }
 
@@ -265,7 +266,7 @@ export async function getNewsArticlesByCategory(category: string, limit: number 
     return [];
   }
   return await db.select().from(newsArticles)
-    .where(and(eq(newsArticles.category, category as any), eq(newsArticles.status, "published")))
+    .where(and(eq(newsArticles.category, category as any), and(eq(newsArticles.status, "published"), notInArray(newsArticles.slug, mergedNewsSlugs))))
     .orderBy(desc(newsArticles.publishedAt))
     .limit(limit);
 }
@@ -277,7 +278,7 @@ export async function searchNewsArticles(query: string, limit: number = 20) {
     return [];
   }
   return await db.select().from(newsArticles)
-    .where(and(like(newsArticles.title, `%${query}%`), eq(newsArticles.status, "published")))
+    .where(and(like(newsArticles.title, `%${query}%`), and(eq(newsArticles.status, "published"), notInArray(newsArticles.slug, mergedNewsSlugs))))
     .orderBy(desc(newsArticles.publishedAt))
     .limit(limit);
 }

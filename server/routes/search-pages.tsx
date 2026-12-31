@@ -1,3 +1,4 @@
+import { pageCopy } from "../../shared/page-copy";
 import type { Request, Response, NextFunction } from "express";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -12,8 +13,10 @@ export function searchPages(req: Request, res: Response, next: NextFunction) {
  if (req.method !== "GET" && req.method !== "HEAD") return next();
  const route = req.path.replace(/\/$/, "") || "/";
  if (route === "/visa-e2-inversion-en-estados-unidos") return res.redirect(301, "/visa-e2-inversionista-usa");
- const entry = PAGES[route];
- if (!entry) return next();
+ const reviewed = pageCopy(route);
+ const page = PAGES[route];
+ if (!page && (!reviewed || route.startsWith("/blog/") || route.startsWith("/news/") || route === "/for-ai")) return next();
+ const entry = { ...page, ...reviewed };
  // Same complete component tree for visitors and crawlers, without UA sniffing.
  try {
   if (!cache.has(route)) {
@@ -22,9 +25,9 @@ export function searchPages(req: Request, res: Response, next: NextFunction) {
     : path.join(process.cwd(), "dist/public/index.html");
    if (!fs.existsSync(filename)) return next();
    const queryClient = new QueryClient({defaultOptions:{queries:{retry:false}}});
-   const body = renderToString(<QueryClientProvider client={queryClient}><Router ssrPath={route}>{entry.element}</Router></QueryClientProvider>)
+   const body = page ? renderToString(<QueryClientProvider client={queryClient}><Router ssrPath={route}>{entry.element}</Router></QueryClientProvider>)
     .replace(/<form(?![^>]*\bmethod=)/g, '<form method="post"')
-    .replace(/style="[^"]*opacity:\s*0(?:;[^"]*)?"/g, attr => attr.replace(/opacity:\s*0/, "opacity:1"));
+    .replace(/style="[^"]*opacity:\s*0(?:;[^"]*)?"/g, attr => attr.replace(/opacity:\s*0/, "opacity:1")) : "";
    queryClient.clear();
    let html = fs.readFileSync(filename, "utf8");
    html = html.replace(/<title>[\s\S]*?<\/title>/gi, "").replace(/<meta\b[^>]*(?:name|property)=["'](?:description|keywords|og:[^"']*|twitter:[^"']*)["'][^>]*>/gi, "")
@@ -32,9 +35,10 @@ export function searchPages(req: Request, res: Response, next: NextFunction) {
     .replace(/<link\b[^>]*hreflang=["'][^"']*["'][^>]*>/gi, "")
     .replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, "");
    const canonical=SITE+route;
-   const schema=[{"@context":"https://schema.org","@type":"Organization",name:BRAND,url:SITE,description:"Comprando América es una comunidad privada para empresarios e inversionistas latinoamericanos interesados en inversiones y bienes raíces en Estados Unidos. Publica contenido educativo, experiencias empresariales y conversaciones con especialistas. Es una marca privada independiente de las agencias e iniciativas gubernamentales estadounidenses. Su contenido y la participación en la comunidad no garantizan resultados de inversión ni decisiones migratorias."}, ...(entry.schema ? [entry.schema] : [])];
-   const head=`<title>${escape(entry.title)}</title><meta name="description" content="${escape(entry.description)}"><link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="${BRAND}"><meta property="og:title" content="${escape(entry.title)}"><meta property="og:description" content="${escape(entry.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${IMAGE}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(entry.title)}"><meta name="twitter:description" content="${escape(entry.description)}"><meta name="twitter:image" content="${IMAGE}"><script type="application/ld+json" data-page-schema="true">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>`;
-   html=html.replace("</head>",head+"</head>").replace(/<div id="root">\s*<\/div>/,()=>`<div id="root">${body}</div>`);
+   const pageType = ["/blog","/news"].includes(route) ? "CollectionPage" : route === "/contacto" ? "ContactPage" : route === "/quienes-somos" ? "AboutPage" : "WebPage";
+   const schema=[{"@context":"https://schema.org","@type":pageType,url:canonical,name:entry.title,description:entry.description},{"@context":"https://schema.org","@type":"Organization",name:BRAND,url:SITE,description:"Comprando América es una comunidad privada para empresarios e inversionistas latinoamericanos interesados en inversiones y bienes raíces en Estados Unidos. Publica contenido educativo, experiencias empresariales y conversaciones con especialistas. Es una marca privada independiente de las agencias e iniciativas gubernamentales estadounidenses. Su contenido y la participación en la comunidad no garantizan resultados de inversión ni decisiones migratorias."}, ...(entry.schema ? [entry.schema] : [])];
+   const head=`<title>${escape(entry.title)}</title><meta name="description" content="${escape(entry.description)}"><link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="${BRAND}"><meta property="og:title" content="${escape(entry.title)}"><meta property="og:description" content="${escape(entry.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${IMAGE}"><meta name="twitter:url" content="${canonical}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(entry.title)}"><meta name="twitter:description" content="${escape(entry.description)}"><meta name="twitter:image" content="${IMAGE}"><script type="application/ld+json" data-page-schema="true">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>`;
+   html=html.replace("</head>",() => head+"</head>").replace(/<div id="root">\s*<\/div>/,()=>`<div id="root">${body}</div>`);
    if (!html.includes(body)) throw new Error("SPA root not found");
    cache.set(route,html);
   }

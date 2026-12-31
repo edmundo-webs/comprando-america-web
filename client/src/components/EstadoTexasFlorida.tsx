@@ -20,7 +20,7 @@ export default function EstadoTexasFlorida() {
           Estado
         </p>
         <h2 className="text-3xl md:text-4xl text-[#0B1F3A] font-bold text-center mb-5">
-          Texas o Florida
+          Dónde operará la empresa
         </h2>
         <p className="text-lg text-slate-600 text-center leading-relaxed max-w-[520px] mx-auto mb-7">
           {ESTADO_HEADER}

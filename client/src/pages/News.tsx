@@ -1,3 +1,4 @@
+import SEOHead from "@/components/SEOHead";
 import { useState, useMemo, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { NewsList } from "@/components/NewsList";
@@ -29,6 +30,7 @@ export default function News() {
 
   // SEO Meta Tags
   useEffect(() => {
+    if (selectedCategory === "all") return;
     const categoryName = categories.find(c => c.id === selectedCategory)?.label || "Noticias";
     document.title = `${categoryName} | Comprando América - Portal de Noticias`;
 
@@ -110,7 +112,8 @@ export default function News() {
   const isLoading = isLoadingLatest || isLoadingCategory || isLoadingSearch;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip">
+      {selectedCategory === "all" && <SEOHead path="/news" title="Noticias" description="Noticias de Comprando América" />}
       <Navbar />
 
       {/* Hero Section */}
@@ -120,10 +123,7 @@ export default function News() {
           <span className="inline-block text-primary text-sm font-semibold tracking-[0.25em] uppercase mb-4 font-mono">
             Portal de Noticias
           </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-tight mb-4">
-            Noticias para{" "}
-            <span className="gradient-text-primary">Inversionistas</span>
-          </h1>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-tight mb-4">Noticias de inversión y negocios en <span className="gradient-text-primary">Estados Unidos</span></h1>
           <p className="text-lg text-white/60 max-w-2xl leading-relaxed">
             Análisis editorial sobre visas, economía, bienes raíces, negocios e inversiones en Estados Unidos.
             Cada noticia explicada desde la perspectiva del inversionista latinoamericano.
@@ -187,6 +187,7 @@ export default function News() {
           ) : displayNews.length > 0 ? (
             <>
               <div className="mb-6">
+                <h2 className="text-2xl font-serif text-white mb-3">{searchQuery.length > 2 ? "Resultados de búsqueda" : selectedCategory === "all" ? "Últimas noticias de economía y vivienda" : categories.find(c => c.id === selectedCategory)?.label}</h2>
                 <p className="text-sm text-white/50">
                   {searchQuery.length > 2
                     ? `${displayNews.length} resultados para "${searchQuery}"`
@@ -214,6 +215,7 @@ export default function News() {
       <section className="py-16 section-dark">
         <div className="container max-w-2xl">
           <div className="bg-gradient-to-r from-primary/10 to-gold/10 border border-blue-500/20 rounded-2xl p-8 md:p-10">
+            <h2 className="text-2xl font-serif text-white mb-4">Cambios que afectan a empresas e inversionistas</h2>
             <NewsletterSignup />
           </div>
         </div>

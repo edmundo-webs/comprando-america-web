@@ -168,10 +168,7 @@ export default function ClubInversion() {
             <span className="inline-block text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
               Club Privado · Desde $100,000 USD
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6">
-              El Grupo Empresarial de Edmundo para latinos en{" "}
-              <span className="gradient-text-primary">Estados Unidos</span>
-            </h1>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6">Cómo funciona un club de inversión en <span className="gradient-text-primary">Estados Unidos</span></h1>
             <p className="text-lg md:text-xl text-slate-300 leading-relaxed mb-4 max-w-2xl">
               No es solo encontrar oportunidades — es encontrar las que realmente te hacen sentido. Con estructura, criterio y una comunidad de empresarios que están en el mismo camino que tú.
             </p>
@@ -338,7 +335,7 @@ export default function ClubInversion() {
         <div className="container">
           <FadeIn>
             <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">¿Cómo funciona?</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Cómo se analizan las oportunidades</h2>
               <p className="text-[#6B7280] text-lg">No tienes que saber todo. Nosotros te guiamos paso a paso.</p>
             </div>
           </FadeIn>
@@ -446,7 +443,7 @@ export default function ClubInversion() {
       <section className="bg-[#0B1F3A] py-20 md:py-28">
         <div className="container">
           <FadeIn>
-            <h2 className="text-3xl md:text-4xl text-white mb-12 text-center">¿Es para ti?</h2>
+            <h2 className="text-3xl md:text-4xl text-white mb-12 text-center">Qué se evalúa antes de ingresar</h2>
           </FadeIn>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -510,7 +507,7 @@ export default function ClubInversion() {
         <div className="container">
           <FadeIn>
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Planes de acceso</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Dónde consultar los planes</h2>
               <p className="text-[#6B7280] text-lg">Elige el nivel que mejor se ajuste a tu estrategia.</p>
             </div>
           </FadeIn>

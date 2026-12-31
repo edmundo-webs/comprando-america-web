@@ -89,9 +89,7 @@ export default function Recursos() {
           <FadeIn>
             <div className="max-w-3xl">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">Centro de Recursos</p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">
-                Información estratégica para invertir en Estados Unidos
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">Recursos para invertir y emprender en Estados Unidos</h1>
               <p className="text-slate-300 text-lg leading-relaxed mb-8 max-w-2xl">
                 Podcast, artículos y noticias diseñados para empresarios que quieren entender antes de ejecutar.
               </p>
@@ -136,7 +134,7 @@ export default function Recursos() {
               <motion.div key="podcast" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
                 <div className="max-w-5xl mx-auto">
                   <div className="mb-10">
-                    <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Conversaciones estratégicas</h2>
+                    <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Conversaciones con empresarios</h2>
                     <p className="text-[#4B5563] text-lg leading-relaxed max-w-2xl">
                       En el podcast exploramos temas de inversión, estructura empresarial y expansión hacia Estados Unidos.
                     </p>
@@ -181,7 +179,7 @@ export default function Recursos() {
               <motion.div key="noticias" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
                 <div className="max-w-5xl mx-auto">
                   <div className="mb-10">
-                    <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Noticias que impactan tu inversión</h2>
+                    <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Noticias para seguir el mercado</h2>
                     <p className="text-[#4B5563] text-lg leading-relaxed max-w-2xl">
                       Análisis de tendencias, cambios y noticias relevantes para empresarios e inversionistas.
                     </p>
@@ -245,7 +243,7 @@ export default function Recursos() {
               <motion.div key="blog" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
                 <div className="max-w-5xl mx-auto">
                   <div className="mb-10">
-                    <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Artículos y guías prácticas</h2>
+                    <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Guías para evaluar un proyecto</h2>
                     <p className="text-[#4B5563] text-lg leading-relaxed max-w-2xl">
                       Contenido desarrollado por el equipo para ayudarte a comprender inversión, estructura empresarial y estrategia.
                     </p>

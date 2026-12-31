@@ -44,9 +44,7 @@ export default function ExpansionInternacional() {
               <span className="inline-block text-primary text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                 Internacionalización
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1] mb-6">
-                Expansión Internacional: Lleva tu Negocio más Allá de las Fronteras
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.1] mb-6">Cómo expandir tu empresa a Estados Unidos</h1>
               <p className="text-lg md:text-xl text-white/60 leading-relaxed mb-10 max-w-2xl">
                 El crecimiento local tiene límites. Si ya consolidaste tu modelo y estás buscando nuevas oportunidades, la expansión internacional es el siguiente paso lógico y estratégico.
               </p>
@@ -84,7 +82,7 @@ export default function ExpansionInternacional() {
         <div className="container">
           <SectionHeading
             tag="Oportunidad Global"
-            title="¿Por Qué Apostar por la Expansión Internacional Hoy?"
+            title="Cómo evaluar el mercado de destino"
             subtitle="Las empresas que crecen globalmente tienen mayor capacidad de diversificación, resistencia económica y retorno de inversión."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -116,7 +114,7 @@ export default function ExpansionInternacional() {
         <div className="container">
           <SectionHeading
             tag="Metodología Probada"
-            title="Estrategias de Expansión Internacional para Inversores Visionarios"
+            title="Qué decisiones operativas tomar"
             subtitle="No todas las empresas están listas para crecer globalmente. Por eso es fundamental contar con un plan que combine datos, estructura legal y proyecciones claras."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -146,7 +144,7 @@ export default function ExpansionInternacional() {
         <div className="container">
           <SectionHeading
             tag="Proceso Estructurado"
-            title="Cómo Internacionalizar una Empresa Paso a Paso"
+            title="Cómo organizar la expansión por etapas"
             subtitle="Internacionalizar tu empresa requiere decisión, pero también método. Te guiamos en cada etapa del proceso."
           />
           <div className="space-y-6 max-w-3xl mx-auto">

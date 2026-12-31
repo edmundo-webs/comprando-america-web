@@ -10,6 +10,7 @@ import { serveStatic, setupVite } from "./vite";
 import { initializeRssScheduler } from "../rss-sync";
 import { startScheduler } from "../cron/scheduler";
 import { adminRouter } from "../routes/admin";
+import { permanentRedirect } from "../routes/consolidation";
 import { searchPages } from "../routes/search-pages";
 import { botMetaMiddleware } from "../routes/bot-meta";
 import { salaMetaMiddleware } from "../routes/salaMeta";
@@ -79,6 +80,7 @@ async function startServer() {
   // XML in dist/public/ (the old hardcoded sitemap.xml).
   app.use(seoRouter);
 
+  app.use(permanentRedirect);
   // 301 permanent redirects for renamed routes
   app.get("/llc", (_req, res) => res.redirect(301, "/estructura-empresarial-en-estados-unidos"));
   app.get("/fondo", (_req, res) => res.redirect(301, "/tierra-estrategica"));

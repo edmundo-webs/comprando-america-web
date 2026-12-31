@@ -123,9 +123,7 @@ export default function EstructuraInversion() {
           <FadeIn>
             <div className="max-w-3xl">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">Estrategia de Inversión</p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">
-                Estructura tu Vehículo de <span className="gradient-text-primary">Inversión en Estados Unidos</span> con Claridad y Estrategia
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">Cómo estructurar una inversión en <span className="gradient-text-primary">Estados Unidos</span></h1>
               <p className="text-slate-400 text-lg md:text-xl leading-relaxed mb-6 max-w-2xl">
                 Para invertir en Estados Unidos con seriedad, el primer paso no es "abrir una empresa": es <strong className="text-white">estructurar correctamente tu vehículo legal y fiscal</strong> para ejecutar inversiones con control de riesgo y cumplimiento.
               </p>
@@ -158,7 +156,7 @@ export default function EstructuraInversion() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-primary text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Errores Comunes</p>
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">Por qué muchos fallan al crear una empresa en Estados Unidos</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">Qué activo quieres adquirir</h2>
               <p className="text-[#4B5563] text-lg mt-4 max-w-2xl mx-auto">El problema no es registrar una entidad. El problema es hacerlo sin estrategia.</p>
             </div>
           </FadeIn>
@@ -195,7 +193,7 @@ export default function EstructuraInversion() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Antes de Constituir</p>
-              <h2 className="text-3xl md:text-4xl text-white">Las preguntas que esta revisión ayuda a responder</h2>
+              <h2 className="text-3xl md:text-4xl text-white">Qué revisar con tus asesores</h2>
               <p className="text-slate-400 mt-4 max-w-xl mx-auto text-base">
                 Una estructura de inversión se define respondiendo las preguntas correctas, no eligiendo un tipo de entidad por popularidad.
               </p>
@@ -236,7 +234,7 @@ export default function EstructuraInversion() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-primary text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Elegibilidad</p>
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">¿Para quién es este servicio?</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A]">Quién participa y con qué objetivo</h2>
             </div>
           </FadeIn>
 

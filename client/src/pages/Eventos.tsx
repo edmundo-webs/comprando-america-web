@@ -87,9 +87,7 @@ export default function Eventos() {
           <FadeIn>
             <div className="max-w-3xl">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">Experiencias & Eventos</p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">
-                Experiencias diseñadas para empresarios que quieren invertir en Estados Unidos
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">Eventos de Comprando América™ en Estados Unidos</h1>
               <p className="text-slate-300 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
                 Eventos presenciales, viajes de inspección y encuentros privados donde se analizan oportunidades reales y se construyen relaciones estratégicas.
               </p>
@@ -118,7 +116,7 @@ export default function Eventos() {
         <div className="container">
           <FadeIn>
             <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Las oportunidades se viven en el terreno</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Qué experiencias están disponibles</h2>
               <p className="text-[#4B5563] text-lg max-w-2xl mx-auto">Comprando América organiza experiencias donde empresarios analizan, conectan y deciden con información de primera mano.</p>
             </div>
           </FadeIn>
@@ -257,7 +255,7 @@ export default function Eventos() {
           <FadeIn>
             <div className="max-w-3xl mx-auto text-center">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-4 font-mono">Ecosistema</p>
-              <h2 className="text-3xl md:text-4xl text-white mb-6">Los eventos son solo una parte del ecosistema</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-6">Cómo elegir una actividad</h2>
               <p className="text-slate-400 text-lg leading-relaxed mb-10">
                 Muchos de los participantes continúan su proceso a través del Grupo Empresarial de Edmundo, accediendo a oportunidades y estructurando su empresa en Estados Unidos.
               </p>
@@ -283,7 +281,7 @@ export default function Eventos() {
         <div className="container">
           <FadeIn>
             <div className="max-w-2xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl text-white mb-6">Accede a experiencias donde se toman decisiones reales</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-6">Cómo solicitar información</h2>
               <p className="text-slate-500 text-sm mb-10">Los mejores espacios no se publican. Se comparten.</p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a href="https://comprandoamerica.com/gps">

@@ -178,7 +178,7 @@ const VEHICLES = [
     problema: "Invertir sin que esa inversión cumpla ningún propósito migratorio.",
     objetivo: "Estrategia migratoria.",
     perfil: "Perfil con intención de residencia o movilidad hacia Estados Unidos.",
-    href: "/visa-e2-inversion-en-estados-unidos",
+    href: "/visa-e2-inversionista-usa",
     ctaLabel: "Explorar la estrategia migratoria",
   },
 ];
@@ -212,7 +212,7 @@ const PROFILE_TYPES = [
   {
     label: "Quiero vivir en Estados Unidos",
     recommendation: "Ahí la conversación no empieza en bienes raíces, empieza en la estrategia migratoria: qué papel puede jugar una propiedad dentro de ese proceso.",
-    links: [{ label: "Explorar la estrategia migratoria", href: "/visa-e2-inversion-en-estados-unidos" }],
+    links: [{ label: "Explorar la estrategia migratoria", href: "/visa-e2-inversionista-usa" }],
   },
   {
     label: "Quiero diversificar",
@@ -321,9 +321,7 @@ export default function ArquitecturaPatrimonial() {
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                 Comprando América
               </p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">
-                Arquitectura Patrimonial en <span className="gradient-text-primary">Estados Unidos</span>
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">Cómo organizar tu patrimonio en <span className="gradient-text-primary">Estados Unidos</span></h1>
               <p className="text-slate-400 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
                 Antes de elegir una propiedad, primero hay que entender qué papel debe jugar dentro de tu patrimonio.
               </p>
@@ -378,7 +376,7 @@ export default function ArquitecturaPatrimonial() {
         <div className="container">
           <FadeIn>
             <div className="max-w-2xl mx-auto text-center mb-10">
-              <h2 className="text-3xl md:text-4xl text-white mb-4">Mapa Patrimonial</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-4">Mapa de objetivos patrimoniales</h2>
               <p className="text-slate-400 text-lg leading-relaxed">
                 Un mismo patrimonio puede perseguir objetivos distintos. Elige uno para profundizar, sin salir de esta página.
               </p>
@@ -455,7 +453,7 @@ export default function ArquitecturaPatrimonial() {
         <div className="container">
           <FadeIn>
             <div className="max-w-2xl mx-auto text-center mb-8">
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Vehículos Patrimoniales</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-4">Vehículos para cada etapa</h2>
               <p className="text-[#4B5563] text-lg leading-relaxed">
                 No son un catálogo. Son herramientas construidas para objetivos distintos. Elige una para ver a quién sirve y qué problema resuelve.
               </p>
@@ -653,7 +651,7 @@ export default function ArquitecturaPatrimonial() {
       <section className="bg-[#0E2544] py-14 md:py-20">
         <div className="container">
           <FadeIn>
-            <h2 className="text-3xl md:text-4xl text-white mb-10 text-center">Casos reales</h2>
+            <h2 className="text-3xl md:text-4xl text-white mb-10 text-center">Casos y decisiones frecuentes</h2>
           </FadeIn>
           <div className="grid grid-cols-2 gap-3 sm:gap-5 max-w-4xl mx-auto">
             {STORIES.map((story, i) => (

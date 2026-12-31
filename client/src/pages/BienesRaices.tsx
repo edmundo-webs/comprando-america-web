@@ -68,9 +68,7 @@ export default function BienesRaices() {
           <FadeIn>
             <div className="max-w-3xl">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">Inversión Inmobiliaria</p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">
-                Bienes Raíces en <span className="gradient-text-primary">Estados Unidos</span>: Acceso a Oportunidades Filtradas
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">Cómo invertir en bienes raíces en <span className="gradient-text-primary">Estados Unidos</span></h1>
               <p className="text-slate-400 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
                 Invertir en bienes raíces en Estados Unidos no se trata de "empezar": se trata de asignar capital con criterios. Desde $100,000 USD, accede a oportunidades con estructura profesional.
               </p>
@@ -152,7 +150,7 @@ export default function BienesRaices() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Ventajas de Inversión</p>
-              <h2 className="text-3xl md:text-4xl text-white">¿Por qué invertir en bienes raíces en Estados Unidos?</h2>
+              <h2 className="text-3xl md:text-4xl text-white">Qué tipo de propiedad se ajusta a tu objetivo</h2>
             </div>
           </FadeIn>
 
@@ -186,7 +184,7 @@ export default function BienesRaices() {
             <FadeIn>
               <div>
                 <p className="text-primary text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Proceso Profesional</p>
-                <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-8">Acompañamiento experto en inversión inmobiliaria</h2>
+                <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-8">Cómo evaluar costos y flujo neto</h2>
                 <div className="space-y-5">
                   {[
                     "Identificación de oportunidades alineadas a tu perfil (desde $100,000 USD)",
@@ -222,7 +220,7 @@ export default function BienesRaices() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Evita Errores</p>
-              <h2 className="text-3xl md:text-4xl text-white">Errores comunes que evitamos</h2>
+              <h2 className="text-3xl md:text-4xl text-white">Qué revisar antes de hacer una oferta</h2>
             </div>
           </FadeIn>
 

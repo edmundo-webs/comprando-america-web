@@ -66,11 +66,7 @@ export default function VisaE2() {
           <FadeIn>
             <div className="max-w-3xl">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">Visa E-2 · Inversión</p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">
-                Visa E-2 para empresarios mexicanos
-                <br />
-                <span className="text-sky-300">Evalúa el negocio antes de mudarte a Estados Unidos</span>
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight mb-6">Visa E-2 para empresarios mexicanos que evalúan un negocio en EE. UU.</h1>
               <p className="text-slate-200 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
                 Si eres empresario mexicano o latino y quieres invertir y vivir en Estados Unidos, empieza por evaluar el negocio, tu papel como operador y la viabilidad del proyecto migratorio. Comprando América te ayuda a ordenar las decisiones empresariales; la elegibilidad y el trámite se revisan con un abogado de inmigración.
               </p>
@@ -101,7 +97,7 @@ export default function VisaE2() {
         <div className="container">
           <FadeIn>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-6">Muchos creen que la visa E-2 es un trámite migratorio</h2>
+              <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-6">Qué negocio estás evaluando</h2>
               <p className="text-[#4B5563] text-lg leading-relaxed mb-8">Y ese es el primer error. La visa E-2 no se trata de llenar formularios. Se trata de:</p>
               <div className="space-y-4 mb-10">
                 {[
@@ -185,7 +181,7 @@ export default function VisaE2() {
         <div className="container">
           <FadeIn>
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl text-white">Cómo se construye una visa E-2</h2>
+              <h2 className="text-3xl md:text-4xl text-white">Qué conviene documentar sobre la inversión</h2>
             </div>
           </FadeIn>
 
@@ -254,7 +250,7 @@ export default function VisaE2() {
         <div className="container">
           <FadeIn>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl text-white mb-6">Dónde entra Comprando América en este proceso</h2>
+              <h2 className="text-3xl md:text-4xl text-white mb-6">Cuándo consultar a un abogado de inmigración</h2>
               <p className="text-slate-400 text-lg leading-relaxed mb-8">
                 Comprando América no es una agencia migratoria. Es un ecosistema donde empresarios pueden:
               </p>

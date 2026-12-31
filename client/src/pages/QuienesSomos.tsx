@@ -86,10 +86,7 @@ export default function QuienesSomos() {
               <span className="inline-block text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-6 font-mono">
                 Sobre Nosotros
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6">
-                Club privado de inversionistas en{" "}
-                <span className="gradient-text-primary">Estados Unidos</span>
-              </h1>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6">Quiénes somos en <span className="gradient-text-primary">Comprando América™</span></h1>
               <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">
                 Comprando América es una comunidad exclusiva para empresarios e inversionistas latinos que buscan estructurar inversiones estratégicas en Estados Unidos.
               </p>
@@ -114,9 +111,7 @@ export default function QuienesSomos() {
             <FadeIn>
               <div>
                 <p className="text-primary text-sm font-semibold tracking-[0.2em] uppercase mb-4 font-mono">Nuestra Misión</p>
-                <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-6">
-                  Democratizar el acceso a inversiones estratégicas
-                </h2>
+                <h2 className="text-3xl md:text-4xl text-[#0B1F3A] mb-6">Qué hace Comprando América™</h2>
                 <p className="text-[#4B5563] text-lg leading-relaxed mb-8">
                   Brindamos a nuestros miembros las herramientas, el conocimiento y el acompañamiento necesarios para invertir y operar en el mercado estadounidense con estructura y visión.
                 </p>
@@ -228,7 +223,7 @@ export default function QuienesSomos() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-4 font-mono">Liderazgo</p>
-              <h2 className="text-4xl md:text-5xl text-white">Quién está al frente</h2>
+              <h2 className="text-4xl md:text-5xl text-white">Quién dirige el proyecto</h2>
             </div>
           </FadeIn>
 
@@ -286,7 +281,7 @@ export default function QuienesSomos() {
           <FadeIn>
             <div className="text-center mb-12">
               <p className="text-blue-400 text-sm font-semibold tracking-[0.25em] uppercase mb-4 font-mono">Cofundadores</p>
-              <h2 className="text-3xl md:text-4xl text-white">Quienes construyen Comprando América</h2>
+              <h2 className="text-3xl md:text-4xl text-white">Equipo y especialistas aliados</h2>
               <p className="text-slate-400 text-base leading-relaxed mt-4 max-w-2xl mx-auto">
                 Junto a Edmundo, el equipo fundador que aporta bienes raíces, inversión y operación —dentro de Comprando América y de su empresa hermana, Buying America— para que invertir en Estados Unidos sea claro y accesible.
               </p>

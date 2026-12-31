@@ -811,9 +811,7 @@ export default function Section8() {
                 Propiedades · Programa de Vivienda con Renta Respaldada por el Gobierno
               </p>
 
-              <h1 className="text-3xl md:text-4xl text-white font-bold leading-tight mb-2">
-                Programa de Vivienda con Renta Respaldada por el Gobierno
-              </h1>
+              <h1 className="text-3xl md:text-4xl text-white font-bold leading-tight mb-2">Vivienda en renta con subsidio en Estados Unidos</h1>
 
               <p className="text-lg font-medium mb-4" style={{ color: GOLD_LIGHT }}>
                 Flujo inmobiliario respaldado por programas gubernamentales
@@ -846,9 +844,7 @@ export default function Section8() {
         <div className="container">
           <FadeIn>
             <GoldAccent />
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#0B1F3A]">
-              Cómo funciona la inversión
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#0B1F3A]">Cómo funciona el programa</h2>
             <p className="text-slate-600 leading-relaxed mb-12 max-w-3xl">
               Una estrategia de adquisición de vivienda en Estados Unidos orientada a generar flujo por renta,
               incluyendo propiedades que pueden participar en programas gubernamentales de asistencia de vivienda.
@@ -948,9 +944,7 @@ export default function Section8() {
           <div ref={refIngreso} className="h-px" aria-hidden />
           <FadeIn>
             <GoldAccent />
-            <h2 className="text-3xl md:text-4xl font-bold mb-10 text-[#0B1F3A]">
-              ¿Cómo se genera el ingreso?
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-10 text-[#0B1F3A]">Qué parte del alquiler cubre el subsidio</h2>
           </FadeIn>
 
           {/* Flujo en cuatro pasos */}
@@ -1197,9 +1191,7 @@ export default function Section8() {
                 className="w-full flex flex-wrap items-center justify-between gap-4 px-7 py-7 md:px-9 md:py-8 text-left transition-colors hover:bg-white/[0.03]"
               >
                 <div>
-                  <h2 className="text-2xl md:text-3xl font-bold text-white">
-                    ¿Esta estrategia es para mí?
-                  </h2>
+                  <h2 className="text-2xl md:text-3xl font-bold text-white">Qué debe verificar el propietario</h2>
                   <p className="text-slate-400 text-sm mt-1">
                     Autoevaluación de 5 preguntas. Nada se envía ni se registra.
                   </p>

@@ -163,12 +163,12 @@ export default function Perfil() {
       readinessLevel = "Perfil en desarrollo";
       readinessPercentage = 40 + (score - 40);
       cta = "Ver contenido educativo";
-      link = "https://comprandoamerica.com/formacion/";
+      link = "https://comprandoamerica.com/formacion";
     } else {
       readinessLevel = "Nivel inicial";
       readinessPercentage = Math.min(40, score);
       cta = "Explorar recursos";
-      link = "https://comprandoamerica.com/formacion/";
+      link = "https://comprandoamerica.com/formacion";
     }
 
     return {

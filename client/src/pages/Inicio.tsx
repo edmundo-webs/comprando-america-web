@@ -77,7 +77,7 @@ const COMPASS_ROUTES = [
     title: "Estrategia Migratoria",
     summary: "Cómo estructurar una inversión que además tenga sentido para un proceso migratorio, como la visa E-2 de inversionista.",
     ctaLabel: "Explorar la estrategia",
-    href: "/visa-e2-inversion-en-estados-unidos",
+    href: "/visa-e2-inversionista-usa",
     pos: { left: "89%", top: "27%" },
   },
   {
@@ -133,7 +133,7 @@ const VEHICLES = [
   {
     icon: Globe,
     title: "Compra de propiedades para estrategia migratoria",
-    href: "/visa-e2-inversion-en-estados-unidos",
+    href: "/visa-e2-inversionista-usa",
   },
 ];
 
