@@ -1,3 +1,4 @@
+import { GPS_TEXTO, GPS_VERSION } from "../shared/gps";
 /**
  * Tanda 1: todos los formularios llegan al CMS por un solo camino
  * (navegador → POST /api/leads → CMS con CMS_API_KEY) y nada se escribe en la
@@ -77,20 +78,22 @@ function llamadaAlCms() {
 const ORIGEN = "https://comprandoamerica.com/";
 const utm = { utm_source: "facebook", utm_medium: "ads", utm_campaign: null, utm_content: null };
 
+const consentimientoGps = { aceptado: true, version: GPS_VERSION, fecha: "2026-12-31T21:00:00.000Z" };
+
 /** `archivoSlug`: dónde está escrito el sourceSlug, si no es el mismo archivo del formulario. */
 const FORMULARIOS: Array<{ nombre: string; archivo: string; archivoSlug?: string; sourceSlug: string; cuerpo: Record<string, unknown> }> = [
   {
     nombre: "GPS Estratégico — contacto (/gps)",
     archivo: "client/src/pages/GpsPage.tsx",
     sourceSlug: "web_ca_gps",
-    cuerpo: { name: "Ada Lovelace", email: "ada@example.com", phone: "+523346766178", sourceSlug: "web_ca_gps", hito: "diagnostico_parcial", stage: "partial", gpsFicha: null },
+    cuerpo: { name: "Ada Lovelace", email: "ada@example.com", phone: "+523346766178", sourceSlug: "web_ca_gps", consentimientoGps, hito: "diagnostico_parcial", stage: "partial", gpsFicha: null },
   },
   {
     nombre: "GPS Estratégico — ficha completa (/gps)",
     archivo: "client/src/pages/GpsPage.tsx",
     sourceSlug: "web_ca_gps",
     cuerpo: {
-      name: "Ada Lovelace", email: "ada@example.com", phone: "+523346766178", sourceSlug: "web_ca_gps",
+      name: "Ada Lovelace", email: "ada@example.com", phone: "+523346766178", sourceSlug: "web_ca_gps", consentimientoGps,
       hito: "diagnostico_completo", stage: "complete", tags: ["perfil:x"], quizSessionId: "quiz-1",
       gpsFicha: { rutaTitulo: "Ruta patrimonial", perfil: { objetivo: "Proteger" } },
     },
@@ -209,7 +212,7 @@ describe("teléfono sin código de país (CLAUDE.md §5)", () => {
   });
 
   it("un formulario sin email pero con teléfono se acepta: no se inventa un email", async () => {
-    await enviarFormulario({ name: "Ada", phone: "+523346766178", sourceSlug: "web_ca_gps" });
+    await enviarFormulario({ name: "Ada", phone: "+523346766178", sourceSlug: "web_ca_gps", consentimientoGps });
     const { cuerpo } = llamadaAlCms();
     expect(cuerpo).not.toHaveProperty("email");
     expect(cuerpo.phone).toBe("+523346766178");
@@ -231,7 +234,7 @@ describe("POST /api/leads — protecciones", () => {
 
   it("si el CMS no responde, al visitante se le confirma igual (el servidor reintenta)", async () => {
     cms.mockRejectedValueOnce(new Error("ECONNREFUSED"));
-    const res = await enviarFormulario({ name: "Ada", email: "ada@example.com", sourceSlug: "web_ca_gps" });
+    const res = await enviarFormulario({ name: "Ada", email: "ada@example.com", sourceSlug: "web_ca_gps", consentimientoGps });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, entregado: false });
   });
@@ -364,7 +367,7 @@ describe("CMS ocupado (fila de altas llena)", () => {
   it("el formulario recibe 503 con el mensaje para el visitante", async () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     cms.mockImplementation(async () => ocupado());
-    const res = await enviarFormulario({ name: "Ada", email: "ada@example.com", sourceSlug: "web_ca_gps" }, "10.0.0.77");
+    const res = await enviarFormulario({ name: "Ada", email: "ada@example.com", sourceSlug: "web_ca_gps", consentimientoGps }, "10.0.0.77");
     spy.mockRestore();
     expect(res.status).toBe(503);
     expect(await res.json()).toEqual({ ok: false, ocupado: true, error: cmsLead.MENSAJE_OCUPADO });
@@ -398,7 +401,7 @@ describe("/api/track/diagnostic ya no guarda", () => {
 
 describe("GPS · privacidad y acuse de la ficha", () => {
   const ficha = {
-    name: "Prueba", email: "prueba@example.invalid", sourceSlug: "web_ca_gps",
+    name: "Prueba", email: "prueba@example.invalid", sourceSlug: "web_ca_gps", consentimientoGps,
     stage: "complete", quizSessionId: "prueba-local",
     gpsFicha: { perfil: { capital: "rango-privado" }, respuestas: { notasAdicionales: "secreto-ficticio" } },
   };
@@ -446,5 +449,33 @@ describe("GPS · privacidad y acuse de la ficha", () => {
       await enviarFormulario({ ...ficha, stage: "partial", gpsFicha: null });
       expect(spy.mock.calls).toEqual([["[cms-lead] GPS sin confirmar", 400]]);
     } finally { spy.mockRestore(); }
+  });
+});
+
+describe("Autorización previa del GPS", () => {
+  it.each([undefined, null, false, { ...consentimientoGps, aceptado: false },
+    { ...consentimientoGps, aceptado: "true" }, { ...consentimientoGps, version: "anterior" },
+    { ...consentimientoGps, fecha: "inválida" }])("rechaza la autorización incompleta o no vigente %#", async permiso => {
+    for (const formulario of FORMULARIOS.slice(0, 2)) {
+      const res = await enviarFormulario({ ...formulario.cuerpo, consentimientoGps: permiso }, "10.3.0.17");
+      expect(res.status).toBe(400);
+      expect(cms).not.toHaveBeenCalled();
+    }
+  });
+
+  it("no reenvía la ficha con otra fuente o etapa", async () => {
+    for (const cambio of [{ sourceSlug: "otro" }, { stage: "partial" }, { gpsFicha: null }]) {
+      const res = await enviarFormulario({ ...FORMULARIOS[1].cuerpo, ...cambio }, "10.3.0.18");
+      expect(res.status).toBe(400);
+      expect(cms).not.toHaveBeenCalled();
+    }
+  });
+
+  it.each([0, 1])("registra en el CMS la versión, el texto y la fecha de aceptación del paso %i", async i => {
+    await enviarFormulario({ ...FORMULARIOS[i].cuerpo, consentimientoGps: { ...consentimientoGps, texto: "otro" } }, "10.3.0.19");
+    const data = llamadaAlCms().cuerpo;
+    expect(data.formFields).toContainEqual({ label: "Autorización GPS",
+      value: "Aceptada · " + GPS_VERSION + " · " + consentimientoGps.fecha + " (navegador) · " + GPS_TEXTO });
+    expect(data).not.toHaveProperty("consentimientoGps");
   });
 });

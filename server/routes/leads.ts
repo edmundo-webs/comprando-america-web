@@ -10,7 +10,7 @@
  * "código de país pendiente" en los datos del formulario, que el CMS guarda
  * como nota visible del contacto.
  */
-import { GPS_ORIGEN } from "../../shared/gps";
+import { GPS_ORIGEN, GPS_VERSION, GPS_TEXTO } from "../../shared/gps";
 import { Router } from "express";
 import { esE164Valido } from "../../shared/telefono";
 import { ESPERA_OCUPADO_MAX_MS, MENSAJE_OCUPADO, enviarAlCms } from "../_core/cmsLead";
@@ -112,6 +112,27 @@ export function prepararLead(entrada: Record<string, any>): LeadPreparado {
     if (v && !etiquetas.has(normalizarEtiqueta(k))) campos.push({ label: k, value: v });
   }
 
+  // Una pestaña anterior o una petición incompleta no deben enviar la ficha al CMS.
+  if (cuerpo.sourceSlug === GPS_ORIGEN || entrada.gpsFicha != null) {
+    const permiso = entrada.consentimientoGps;
+    const fecha = permiso?.fecha;
+    if (cuerpo.sourceSlug !== GPS_ORIGEN || permiso?.aceptado !== true ||
+        permiso.version !== GPS_VERSION || typeof fecha !== "string" ||
+        fecha.length !== 24 || !Number.isFinite(Date.parse(fecha)) ||
+        new Date(fecha).toISOString() !== fecha) {
+      return { ok: false, error: "Vuelve a abrir el GPS para revisar la autorización de datos." };
+    }
+    if ((cuerpo.stage === "complete" && (!cuerpo.gpsFicha || Array.isArray(cuerpo.gpsFicha))) ||
+        (cuerpo.stage !== "complete" && entrada.gpsFicha != null)) {
+      return { ok: false, error: "La ficha GPS no corresponde a la etapa indicada." };
+    }
+    // El texto y la versión proceden del servidor. La fecha de aceptación
+    // viene del navegador y se distingue de la recepción registrada por el CMS.
+    campos.unshift({
+      label: "Autorización GPS",
+      value: "Aceptada · " + GPS_VERSION + " · " + fecha + " (navegador) · " + GPS_TEXTO,
+    });
+  }
   if (campos.length > 0) cuerpo.formFields = campos;
 
   const tieneNombre = !!name || campos.some((c) => normalizarEtiqueta(c.label) === "nombre");

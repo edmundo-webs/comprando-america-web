@@ -1,6 +1,6 @@
 // Diagnóstico de Inversión — página principal en /diagnostico
 import React, { useState, useEffect, useRef } from "react";
-import { GPS_AVISO, GPS_CTA } from "@shared/gps";
+import { GPS_AVISO, GPS_CTA, GPS_VERSION, GPS_TEXTO, type ConsentimientoGps } from "@shared/gps";
 import { getWhatsAppUrl, WHATSAPP_PHONE } from "@/lib/whatsapp";
 import { AnimatePresence, motion } from "framer-motion";
 import { sendCtaClick } from "@/lib/tracking";
@@ -905,7 +905,8 @@ function Screen7Preview({ perfil, rankedVehicles, objetivo, capital, onContinue 
 type ContactData = { nombre: string; whatsapp: string; email: string };
 type ContactForm = { nombre: string; telefono: Telefono; email: string };
 
-function Screen8Contact({ onNext, partialSent, onPartialSent }: {
+function Screen8Contact({ onNext, partialSent, onPartialSent, consentimientoGps }: {
+  consentimientoGps: ConsentimientoGps;
   onNext: (data: ContactData) => void;
   partialSent: boolean;
   onPartialSent: () => void;
@@ -933,6 +934,7 @@ function Screen8Contact({ onNext, partialSent, onPartialSent }: {
         email: datos.email,
         phone: datos.whatsapp,
         sourceSlug: "web_ca_gps",
+        consentimientoGps,
         hito: "diagnostico_parcial",
         stage: "partial",
         gpsFicha: null,
@@ -1010,11 +1012,10 @@ function Screen8Contact({ onNext, partialSent, onPartialSent }: {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} />
         </div>
 
-        {/* Privacy notice */}
-        <p style={{ fontFamily: "'Inter',sans-serif", fontSize: "11px", color: "#4A6580", marginBottom: "24px", lineHeight: 1.7 }}>
-          Al continuar aceptas nuestro{" "}
-          <a href="/privacidad" style={{ color: `${GOLD}CC`, textDecoration: "underline" }}>aviso de privacidad</a>.
-          {" "}Tus datos serán utilizados exclusivamente para darte seguimiento a tu solicitud de diagnóstico estratégico.
+        <p style={{ fontSize: "14px", color: "#C8D6E8", marginBottom: "24px", lineHeight: 1.6 }}>
+          Al pulsar «Ver mi perfil estratégico» se guardarán tu contacto y tus respuestas.
+          Si después afinas tu diagnóstico, tu ficha se actualizará automáticamente.{" "}
+          <a href="/privacidad" target="_blank" rel="noopener noreferrer" style={{ color: "#A8CAFF", textDecoration: "underline" }}>Aviso de privacidad</a>
         </p>
 
         <motion.button onClick={handleSubmit} disabled={submitting} animate={{ opacity: submitting ? 0.7 : 1 }}
@@ -1304,7 +1305,8 @@ function SocialProofSection() {
 }
 
 /* ─── RESULT SCREEN ─── */
-function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desdeDiagnostico, onCompare }: {
+function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desdeDiagnostico, onCompare, consentimientoGps }: {
+  consentimientoGps: ConsentimientoGps;
   perfil: (typeof PERFILES)[string];
   contactData: ContactData | null;
   rankedVehicles: (VehicleEntry & { score: number; pct: number })[];
@@ -1403,6 +1405,7 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
           email: contactData.email.trim(),
           phone: contactData.whatsapp,
           sourceSlug: "web_ca_gps",
+          consentimientoGps,
           hito: "diagnostico_completo",
           stage: "complete",
           tags: crmTags,
@@ -1413,7 +1416,7 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
       });
     }, enviado.current ? 1500 : 0);
     return () => { vigente = false; window.clearTimeout(timer); };
-  }, [version, contactData, intento, desdeDiagnostico]);
+  }, [version, contactData, intento, desdeDiagnostico, consentimientoGps]);
 
   const avisoGuardado = (
     <div role="status" aria-live="polite" style={{ color: "#C8D6E8", fontSize: 14, lineHeight: 1.5, margin: "12px 0" }}>
@@ -2059,6 +2062,46 @@ function ResultScreen({ perfil, contactData, rankedVehicles, investorData, desde
 /* ─── MAIN EXPORT ─── */
 export default function GpsPage() {
   usePlayfairFont();
+  const [consentimiento, setConsentimiento] = useState<ConsentimientoGps | null>(null);
+  if (consentimiento) return <GpsAutorizado consentimientoGps={consentimiento} />;
+  return <PermisoGps iniciar={() => {
+    setConsentimiento({ aceptado: true, version: GPS_VERSION, fecha: new Date().toISOString() });
+    window.scrollTo(0, 0);
+  }} />;
+}
+
+function PermisoGps({ iniciar }: { iniciar: () => void }) {
+  const [acepta, setAcepta] = useState(false);
+  const enlace = { color: "#AFD2FF", textDecoration: "underline", textUnderlineOffset: 3 };
+  return (
+    <main data-clarity-mask="true" style={{ minHeight: "100dvh", background: NAVY, display: "grid", placeItems: "center", padding: "32px 20px", color: "#D2E0F0", fontFamily: "'Inter',sans-serif", fontSize: 15, lineHeight: 1.55 }}>
+      <section aria-labelledby="gps-inicio" style={{ maxWidth: 580, width: "100%" }}>
+        <p style={{ color: "#AACBFF", fontSize: 12, letterSpacing: "0.12em", fontWeight: 700, marginBottom: 14 }}>GPS ESTRATÉGICO · COMPRANDO AMÉRICA™</p>
+        <h1 id="gps-inicio" style={{ color: "#fff", fontFamily: "'Playfair Display',Georgia,serif", fontSize: "clamp(28px,5vw,40px)", lineHeight: 1.15, marginBottom: 18 }}>Evalúa tu proyecto en Estados Unidos</h1>
+        <p>Te preguntaremos cuánto capital tienes disponible para invertir. También podrás compartir qué parte de tu patrimonio quieres invertir y cómo se compone tu capital.</p>
+        <p style={{ marginTop: 12 }}>Cuando envíes tu solicitud, guardaremos la ficha en nuestro sistema de contactos. El aviso de WhatsApp no incluirá tus respuestas.</p>
+        <p style={{ marginTop: 12 }}>
+          <a href="/privacidad" target="_blank" rel="noopener noreferrer" style={enlace}>Leer el aviso de privacidad</a>
+        </p>
+        <label style={{ display: "flex", gap: 12, alignItems: "flex-start", margin: "22px 0 16px", border: "1px solid #3C5C81", background: NAVY_CARD, padding: 16, borderRadius: 14, color: "#fff", cursor: "pointer" }}>
+          <input type="checkbox" autoComplete="off" checked={acepta} onChange={e => setAcepta(e.currentTarget.checked)}
+            style={{ width: 22, height: 22, flexShrink: 0, marginTop: 1, accentColor: GOLD }} />
+          <span>{GPS_TEXTO}</span>
+        </label>
+        <button type="button" disabled={!acepta} onClick={() => { if (acepta) iniciar(); }}
+          style={{ width: "100%", padding: 15, borderRadius: 12, fontWeight: 700, color: acepta ? "#fff" : "#BDCEDE", background: acepta ? GOLD : "#263F5A", cursor: acepta ? "pointer" : "not-allowed" }}>
+          Comenzar mi GPS
+        </button>
+        <div style={{ textAlign: "center", marginTop: 8 }}>
+          <a style={{ ...enlace, display: "inline-block", padding: "12px 4px" }} href="/">Salir sin compartir mis respuestas</a>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+// Solo se monta tras la autorización. Una nueva visita empieza sin marcar.
+function GpsAutorizado({ consentimientoGps }: { consentimientoGps: ConsentimientoGps }) {
   useEffect(() => { trackPageVisit("gps"); }, []);
   const { enabled: soundEnabled, setEnabled: setSoundEnabled, playForward, playBack } = useTransitionSound();
 
@@ -2115,8 +2158,8 @@ export default function GpsPage() {
         {screen === 5 && <motion.div key="s5" variants={tv} initial="initial" animate="animate" exit="exit" transition={tt}><Screen4Capital onNext={id => { setCapital(id); goScreen(6); }} /></motion.div>}
         {screen === 6 && <motion.div key="s6" variants={tv} initial="initial" animate="animate" exit="exit" transition={tt}><Screen6Loading onDone={() => goScreen(7)} /></motion.div>}
         {screen === 7 && perfil && <motion.div key="s7" variants={tv} initial="initial" animate="animate" exit="exit" transition={tt}><Screen7Preview perfil={perfil} rankedVehicles={rankedVehicles} objetivo={objetivo} capital={capital} onContinue={() => goScreen(8)} /></motion.div>}
-        {screen === 8 && <motion.div key="s8" variants={tv} initial="initial" animate="animate" exit="exit" transition={tt}><Screen8Contact onNext={data => { setContactData(data); goScreen(9); }} partialSent={partialSent} onPartialSent={() => setPartialSent(true)} /></motion.div>}
-        {screen === 9 && perfil && <motion.div key="s9" variants={tv} initial="initial" animate="animate" exit="exit" transition={tt}><ResultScreen perfil={perfil} contactData={contactData} rankedVehicles={rankedVehicles} investorData={{ objetivo, participacion, horizonte, capital, prioridades }} desdeDiagnostico={desdeDiagnostico} onCompare={() => { setObjetivo(null); goScreen(1); }} /></motion.div>}
+        {screen === 8 && <motion.div key="s8" variants={tv} initial="initial" animate="animate" exit="exit" transition={tt}><Screen8Contact consentimientoGps={consentimientoGps} onNext={data => { setContactData(data); goScreen(9); }} partialSent={partialSent} onPartialSent={() => setPartialSent(true)} /></motion.div>}
+        {screen === 9 && perfil && <motion.div key="s9" variants={tv} initial="initial" animate="animate" exit="exit" transition={tt}><ResultScreen consentimientoGps={consentimientoGps} perfil={perfil} contactData={contactData} rankedVehicles={rankedVehicles} investorData={{ objetivo, participacion, horizonte, capital, prioridades }} desdeDiagnostico={desdeDiagnostico} onCompare={() => { setObjetivo(null); goScreen(1); }} /></motion.div>}
       </AnimatePresence>
 
       <JourneyStrip screen={screen} objetivo={objetivo} participacion={participacion} horizonte={horizonte} capital={capital} />
